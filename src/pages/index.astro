@@ -1,8 +1,8 @@
 ---
 import { getCollection } from 'astro:content';
 import Base from '../layouts/Base.astro';
-const artigos = (await getCollection('artigos')).sort((a, b) => +b.data.data - +a.data.data);
-const filtros = ['Todos', 'Artigos Autorais', 'Arquitetura', 'Urbanismo', 'Patrimônio', 'Design de Interiores', 'Arte', 'Meio Ambiente'];
+const artigos = await getCollection('artigos');
+const filtros = ['Todos', 'Arquitetura', 'Urbanismo', 'Patrimônio', 'Design de Interiores', 'Arte', 'Meio Ambiente'];
 ---
 <Base>
   <nav class="filtros" aria-label="Filtrar por categoria">
@@ -10,12 +10,13 @@ const filtros = ['Todos', 'Artigos Autorais', 'Arquitetura', 'Urbanismo', 'Patri
   </nav>
   <div class="grade" id="grade" data-remoto={import.meta.env.PUBLIC_FEED_URL ?? ''}>
     {artigos.map(({ id, data: a }) => (
-      <article class="card autoral" data-cat={a.categoria}>
+      <article class="card proprio" data-cat={a.categoria} data-quando={a.data.toISOString().slice(0, 10) + 'T12:00:00Z'}>
         {a.capa && <img src={a.capa} alt="" loading="lazy" />}
-        <p class="meta"><b>Artigo do portal</b> <span class="tag" data-t={a.categoria}>{a.categoria}</span></p>
-        <h2><a href={`/artigos/${id}/`}>{a.titulo}</a></h2>
+        <p class="meta">Curadoria de Vão Livre <span class="tag" data-t={a.categoria}>{a.categoria}</span></p>
+        <h2>{a.titulo}</h2>
         <p>{a.resumo}</p>
         <time>{a.data.toLocaleDateString('pt-BR', { timeZone: 'UTC' })}</time>
+        <a class="botao" href={`/artigos/${id}/`}>Ler na fonte original</a>
       </article>
     ))}
   </div>
@@ -37,18 +38,19 @@ const filtros = ['Todos', 'Artigos Autorais', 'Arquitetura', 'Urbanismo', 'Patri
   function filtrar() {
     let n = 0;
     grade.querySelectorAll<HTMLElement>('.card').forEach((c) => {
-      const ok = atual === 'Todos' || (atual === 'Artigos Autorais' ? c.classList.contains('autoral') : c.dataset.cat === atual);
+      const ok = atual === 'Todos' || (!c.classList.contains('proprio') && c.dataset.cat === atual);
       c.hidden = !ok;
       if (ok) n++;
     });
     document.getElementById('vazio')!.hidden = n > 0;
   }
   function desenhar(itens: Item[]) {
-    grade.querySelectorAll('.curadoria').forEach((c) => c.remove());
+    grade.querySelectorAll('.externo').forEach((c) => c.remove());
     for (const i of itens) {
       if (!i.link.startsWith('http')) continue;
-      const card = el('article', '', 'card curadoria');
+      const card = el('article', '', 'card externo');
       card.dataset.cat = i.categoria;
+      card.dataset.quando = i.data;
       if (i.imagem) {
         const img = el('img') as HTMLImageElement;
         img.src = i.imagem; img.alt = ''; img.loading = 'lazy'; img.referrerPolicy = 'no-referrer';
@@ -64,6 +66,9 @@ const filtros = ['Todos', 'Artigos Autorais', 'Arquitetura', 'Urbanismo', 'Patri
       card.append(meta, el('h2', i.titulo), el('p', i.resumo), el('time', new Date(i.data).toLocaleDateString('pt-BR')), a);
       grade.append(card);
     }
+    const ordem = Array.from(grade.children) as HTMLElement[];
+    ordem.sort((a, b) => b.dataset.quando!.localeCompare(a.dataset.quando!));
+    grade.append(...ordem);
     filtrar();
   }
 
