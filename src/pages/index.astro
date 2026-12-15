@@ -6,22 +6,7 @@ const filtros = ['Todos', 'Arquitetura', 'Urbanismo', 'Patrimônio', 'Design de 
 const palavras = 'Arquitetura / Urbanismo / Patrimônio / Arte / Design / Meio ambiente /';
 const fundos = Object.values(import.meta.glob('../assets/fundos/*.{jpg,jpeg,png,webp}', { eager: true, query: '?url', import: 'default' })) as string[];
 ---
-<Base home>
-  <section class="capa" id="capa" data-fotos={JSON.stringify(fundos)}>
-    <div class="fundo" aria-hidden="true"></div>
-    <div class="fundo" aria-hidden="true"></div>
-    <div class="capa-topo">
-      <span>Portal de curadoria</span>
-      <nav aria-label="Atalhos"><a href="#jornal">Últimas</a><a href="#grade">Curadoria</a></nav>
-      <span id="data-capa"></span>
-    </div>
-    <div class="capa-conteudo">
-      <p class="capa-sobre">Arquitetura · Urbanismo · Patrimônio · Arte</p>
-      <h1 class="capa-titulo"><span>Vão</span> <em>Livre</em></h1>
-      <p class="capa-texto">Leituras escolhidas sobre arquitetura, cidade, memória e artes visuais, atualizadas todos os dias.</p>
-    </div>
-    <a class="capa-rolar" href="#jornal">Role para ler</a>
-  </section>
+<Base>
   <section class="janela" aria-label="Últimas publicações">
     <div class="janela-topo"><span id="edicao">Últimas publicações</span><span>Deslize para o lado →</span></div>
     <div class="jornal" id="jornal" tabindex="0"></div>
@@ -176,29 +161,4 @@ const fundos = Object.values(import.meta.glob('../assets/fundos/*.{jpg,jpeg,png,
   desenhar(local as Item[]);
   const remoto = grade.dataset.remoto;
   if (remoto) fetch(remoto).then((r) => (r.ok ? r.json() : Promise.reject())).then(desenhar).catch(() => {});
-</script>
-
-<script>
-  const capa = document.getElementById('capa')!;
-  const fotos: string[] = JSON.parse(capa.dataset.fotos || '[]');
-  document.getElementById('data-capa')!.textContent = new Date().toLocaleDateString('pt-BR', { month: 'long', year: 'numeric' });
-  if (fotos.length) {
-    const camadas = Array.from(capa.querySelectorAll<HTMLElement>('.fundo'));
-    let i = Math.floor(Math.random() * fotos.length);
-    let c = 0;
-    const trocar = () => {
-      const url = fotos[i];
-      const img = new Image();
-      img.onload = () => {
-        camadas[c].style.backgroundImage = `url("${url}")`;
-        camadas[c].classList.add('on');
-        camadas[1 - c].classList.remove('on');
-        c = 1 - c;
-      };
-      img.src = url;
-      i = (i + 1) % fotos.length;
-    };
-    trocar();
-    if (fotos.length > 1 && !matchMedia('(prefers-reduced-motion: reduce)').matches) setInterval(trocar, 9000);
-  }
 </script>
