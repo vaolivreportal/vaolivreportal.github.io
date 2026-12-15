@@ -112,3 +112,12 @@ footer { margin-top:96px; padding-block:24px; border-top:14px solid var(--bordo)
   @keyframes surgir { from { opacity:0; transform:translateY(48px); } to { opacity:1; transform:none; } }
 }
 @media (prefers-reduced-motion:reduce) { .faixa > div, .folha, .card { animation:none !important; } }
+
+/* fundo que troca de foto */
+.panorama { position:relative; overflow:hidden; background:var(--azul); }
+.panorama::after { content:""; position:absolute; inset:0; z-index:1; background:rgba(26,26,26,.4); }
+.panorama p { position:relative; z-index:2; }
+.fundo { position:absolute; inset:0; z-index:0; background:center/cover no-repeat; opacity:0; transition:opacity 1.8s ease; }
+.fundo.on { opacity:1; animation:aproximar 14s ease-out forwards; }
+@keyframes aproximar { from { transform:scale(1); } to { transform:scale(1.08); } }
+@media (prefers-reduced-motion:reduce) { .fundo.on { animation:none; } }
