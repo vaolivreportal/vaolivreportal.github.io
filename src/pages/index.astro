@@ -3,14 +3,29 @@ import { getCollection } from 'astro:content';
 import Base from '../layouts/Base.astro';
 const artigos = await getCollection('artigos');
 const filtros = ['Todos', 'Arquitetura', 'Urbanismo', 'Patrimônio', 'Design de Interiores', 'Arte', 'Meio Ambiente'];
+const palavras = 'Arquitetura / Urbanismo / Patrimônio / Arte / Design / Meio ambiente /';
 ---
 <Base>
+  <section class="janela" aria-label="Últimas publicações">
+    <div class="janela-topo"><span id="edicao">Últimas publicações</span><span>Deslize para o lado →</span></div>
+    <div class="jornal" id="jornal" tabindex="0"></div>
+    <div class="janela-base">
+      <button type="button" id="ant" aria-label="Folha anterior">←</button>
+      <span id="pagina">1 / 1</span>
+      <button type="button" id="prox" aria-label="Próxima folha">→</button>
+    </div>
+  </section>
+
+  <div class="faixa" aria-hidden="true"><div>{[0, 1].map(() => <span>{palavras}</span>)}</div></div>
+
+  <section class="panorama"><p>Olhar a cidade, a arte e a memória com calma.</p></section>
+
   <nav class="filtros" aria-label="Filtrar por categoria">
     {filtros.map((f, i) => <button type="button" data-filtro={f} aria-pressed={i === 0 ? 'true' : 'false'}>{f}</button>)}
   </nav>
   <div class="grade" id="grade" data-remoto={import.meta.env.PUBLIC_FEED_URL ?? ''}>
     {artigos.map(({ id, data: a }) => (
-      <article class="card proprio" data-cat={a.categoria} data-quando={a.data.toISOString().slice(0, 10) + 'T12:00:00Z'}>
+      <article class="card proprio" data-cat={a.categoria} data-fonte="Vão Livre" data-quando={a.data.toISOString().slice(0, 10) + 'T12:00:00Z'}>
         {a.capa && <img src={a.capa} alt="" loading="lazy" />}
         <p class="meta">Curadoria de Vão Livre <span class="tag" data-t={a.categoria}>{a.categoria}</span></p>
         <h2>{a.titulo}</h2>
@@ -27,6 +42,7 @@ const filtros = ['Todos', 'Arquitetura', 'Urbanismo', 'Patrimônio', 'Design de 
   import local from '../data/feed.json';
   type Item = { titulo: string; link: string; fonte: string; resumo: string; imagem: string | null; data: string; categoria: string };
   const grade = document.getElementById('grade')!;
+  const jornal = document.getElementById('jornal')!;
   let atual = 'Todos';
 
   const el = (tag: string, texto = '', classe = '') => {
@@ -44,12 +60,42 @@ const filtros = ['Todos', 'Arquitetura', 'Urbanismo', 'Patrimônio', 'Design de 
     });
     document.getElementById('vazio')!.hidden = n > 0;
   }
+  function atualizarPagina() {
+    const n = jornal.children.length;
+    const i = Math.round(jornal.scrollLeft / (jornal.clientWidth || 1)) + 1;
+    document.getElementById('pagina')!.textContent = `${Math.min(i, n)} / ${n}`;
+  }
+  function folhear() {
+    const usados: Record<string, number> = {};
+    const escolhidos = (Array.from(grade.children) as HTMLElement[])
+      .filter((c) => c.querySelector('img'))
+      .filter((c) => { const f = c.dataset.fonte ?? ''; usados[f] = (usados[f] ?? 0) + 1; return usados[f] <= 2; })
+      .slice(0, 8);
+    jornal.replaceChildren();
+    for (const c of escolhidos) {
+      const folha = el('article', '', 'folha');
+      const img = el('img') as HTMLImageElement;
+      img.src = c.querySelector('img')!.src; img.alt = ''; img.referrerPolicy = 'no-referrer';
+      img.onerror = () => img.remove();
+      const texto = el('div', '', 'folha-texto');
+      texto.append(
+        c.querySelector('.meta')!.cloneNode(true),
+        el('h2', c.querySelector('h2')?.textContent ?? ''),
+        el('p', c.querySelector('p:not(.meta)')?.textContent ?? ''),
+        c.querySelector('a.botao')!.cloneNode(true),
+      );
+      folha.append(img, texto);
+      jornal.append(folha);
+    }
+    atualizarPagina();
+  }
   function desenhar(itens: Item[]) {
     grade.querySelectorAll('.externo').forEach((c) => c.remove());
     for (const i of itens) {
       if (!i.link.startsWith('http')) continue;
       const card = el('article', '', 'card externo');
       card.dataset.cat = i.categoria;
+      card.dataset.fonte = i.fonte;
       card.dataset.quando = i.data;
       if (i.imagem) {
         const img = el('img') as HTMLImageElement;
@@ -70,6 +116,7 @@ const filtros = ['Todos', 'Arquitetura', 'Urbanismo', 'Patrimônio', 'Design de 
     ordem.sort((a, b) => b.dataset.quando!.localeCompare(a.dataset.quando!));
     grade.append(...ordem);
     filtrar();
+    folhear();
   }
 
   document.querySelectorAll<HTMLButtonElement>('[data-filtro]').forEach((b) =>
@@ -78,6 +125,10 @@ const filtros = ['Todos', 'Arquitetura', 'Urbanismo', 'Patrimônio', 'Design de 
       document.querySelectorAll('[data-filtro]').forEach((o) => o.setAttribute('aria-pressed', String(o === b)));
       filtrar();
     }));
+  document.getElementById('ant')!.onclick = () => jornal.scrollBy({ left: -jornal.clientWidth, behavior: 'smooth' });
+  document.getElementById('prox')!.onclick = () => jornal.scrollBy({ left: jornal.clientWidth, behavior: 'smooth' });
+  jornal.addEventListener('scroll', atualizarPagina, { passive: true });
+  document.getElementById('edicao')!.textContent = 'Edição de ' + new Date().toLocaleDateString('pt-BR', { dateStyle: 'long' });
 
   desenhar(local as Item[]);
   const remoto = grade.dataset.remoto;
