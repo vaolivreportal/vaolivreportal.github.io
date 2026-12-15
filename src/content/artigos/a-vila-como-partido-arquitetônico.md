@@ -3,7 +3,7 @@ titulo: 'Antes do espetáculo, o pertencimento: o olhar jovem que repensa a reco
 subtitulo: Desenvolvido fora da sala de aula para o Inspireli Awards 2026, o projeto Breath of the Earth, de Maria Eduarda Padilha Filipus, conquista o primeiro lugar na área de Arquitetura, Engenharias e Tecnologia do XXII ETIC ao unir taipa de pilão, resiliência sísmica e reconstrução social no Alto Atlas marroquino.
 data: 2026-12-15
 categoria: Arquitetura
-capa: /uploads/Design sem nome (10).png
+capa: /uploads/Design sem nome (9).png
 resumo: Concebido de forma independente para o Inspireli Awards 2026 e vencedor do primeiro lugar em sua área no XXII Encontro Toledo de Iniciação Científica (ETIC), o projeto Breath of the Earth, da estudante da FCT/UNESP Maria Eduarda Padilha Filipus, propõe uma "infraestrutura de cura comunitária" para a comuna rural de Ijoukak, no Alto Atlas marroquino. Ao unir taipa de pilão, segurança sísmica, capacitação local e elementos como o cobogó brasileiro, a proposta mostra como a arquitetura pode atuar na reconstrução social e na preservação cultural após desastres.
 ---
 
@@ -36,7 +36,5 @@ A maturidade conceitual do projeto dialoga com uma trajetória incomum para uma 
 Fora do universo acadêmico brasileiro, ela também coordena a comunicação e a mídia da ONG ambiental Green Cameroon, sediada em Buea, nos Camarões, onde assumiu a redefinição completa da identidade visual da instituição e hoje responde pela produção de conteúdo editorial para o site e o blog da organização, além de colaborar no projeto artístico argentino _La Travesía del Salto Criollo_. Essa vivência internacional e multidisciplinar ajuda a explicar por que seu projeto para o Marrocos enxerga um posto de saúde rural não como um objeto isolado, mas como um organismo vivo enraizado na cultura e no território.
 
 Ao vencer o XXII ETIC com uma proposta desenvolvida por iniciativa própria, Maria Eduarda Padilha Filipus sinaliza uma mudança bem-vinda na formação em arquitetura no país. Seu trabalho lembra que a inovação mais necessária nem sempre nasce do espetáculo formal, mas da capacidade de escutar um lugar ferido, respeitar sua identidade e projetar espaços capazes de devolver autonomia a quem os habita.
-
-![](/uploads/Design%20sem%20nome%20(9).png)
 
 > **[Acesse o projeto completo no portfólio da autora ↗](https://mariaeduardapadilhafilipus.netlify.app/)**
