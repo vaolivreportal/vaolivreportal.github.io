@@ -1,14 +1,65 @@
 {
   "maxPorFonte": 12,
   "fontes": [
-    { "nome": "ArchDaily Brasil", "url": "https://www.archdaily.com.br/br/rss", "categoria": "Arquitetura", "ativo": true },
-    { "nome": "ArchDaily", "url": "https://www.archdaily.com/rss", "categoria": "Arquitetura", "ativo": true },
-    { "nome": "Dezeen", "url": "https://www.dezeen.com/feed/", "categoria": "Design de Interiores", "ativo": true },
-    { "nome": "Dezeen Entrevistas", "url": "https://www.dezeen.com/interviews/feed/", "categoria": "Arquitetura", "ativo": true },
-    { "nome": "Mongabay Brasil", "url": "https://brasil.mongabay.com/feed/", "categoria": "Meio Ambiente", "ativo": true },
-    { "nome": "Arte!Brasileiros", "url": "https://artebrasileiros.com.br/feed/", "categoria": "Arte", "ativo": true },
-    { "nome": "Colossal", "url": "https://www.thisiscolossal.com/feed/", "categoria": "Arte", "ativo": true },
-    { "nome": "The Art Newspaper", "url": "https://www.theartnewspaper.com/rss.xml", "categoria": "Arte", "ativo": true },
-    { "nome": "Hyperallergic", "url": "https://hyperallergic.com/feed/", "categoria": "Arte", "ativo": true }
+    {
+      "nome": "ArchDaily Brasil",
+      "url": "https://www.archdaily.com.br/br/rss",
+      "categoria": "Arquitetura",
+      "ativo": true
+    },
+    {
+      "nome": "ArchDaily",
+      "url": "https://www.archdaily.com/rss",
+      "categoria": "Arquitetura",
+      "ativo": true
+    },
+    {
+      "nome": "Dezeen",
+      "url": "https://www.dezeen.com/feed/",
+      "categoria": "Design de Interiores",
+      "ativo": true
+    },
+    {
+      "nome": "Dezeen Entrevistas",
+      "url": "https://www.dezeen.com/interviews/feed/",
+      "categoria": "Arquitetura",
+      "ativo": true
+    },
+    {
+      "nome": "Mongabay Brasil",
+      "url": "https://brasil.mongabay.com/feed/",
+      "categoria": "Meio Ambiente",
+      "ativo": true
+    },
+    {
+      "nome": "Arte!Brasileiros",
+      "url": "https://artebrasileiros.com.br/feed/",
+      "categoria": "Arte",
+      "ativo": true
+    },
+    {
+      "nome": "Colossal",
+      "url": "https://www.thisiscolossal.com/feed/",
+      "categoria": "Arte",
+      "ativo": true
+    },
+    {
+      "nome": "The Art Newspaper",
+      "url": "https://www.theartnewspaper.com/rss.xml",
+      "categoria": "Arte",
+      "ativo": true
+    },
+    {
+      "nome": "Hyperallergic",
+      "url": "https://hyperallergic.com/feed/",
+      "categoria": "Arte",
+      "ativo": true
+    },
+    {
+      "nome": "Architizer",
+      "url": "https://architizer.com/",
+      "categoria": "Arquitetura",
+      "ativo": true
+    }
   ]
 }
