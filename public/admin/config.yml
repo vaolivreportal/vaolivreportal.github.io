@@ -1,8 +1,7 @@
 backend:
   name: github
-  repo: mariaeduardapadilha/portal   # <-- TROQUE AQUI
+  repo: vaolivreportal/vaolivreportal.github.io   # <-- TROQUE AQUI
   branch: main
-publish_mode: editorial_workflow     # rascunhos não gastam créditos do Netlify
 locale: pt
 media_folder: public/uploads
 public_folder: /uploads
