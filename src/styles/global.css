@@ -1,33 +1,65 @@
-:root { --fundo:#F8F7F4; --tinta:#1A1A1A; --azul:#1B2A4A; --bordo:#6E1E2A; --oliva:#4A5D23; --titulo:'Archivo',Arial,sans-serif; }
+:root { --fundo:#F8F7F4; --tinta:#1A1A1A; --azul:#1B2A4A; --bordo:#6E1E2A; --oliva:#4A5D23; --titulo:'Archivo',Arial,sans-serif; --margem:clamp(16px,4vw,56px); }
 * { box-sizing:border-box; }
-body { margin:0 auto; max-width:1240px; padding:0 clamp(16px,4vw,48px); background:var(--fundo); color:var(--tinta); font:1.0625rem/1.6 'Source Serif 4',Georgia,serif; }
+body { margin:0; background:var(--fundo); color:var(--tinta); font:1rem/1.55 'Source Serif 4',Georgia,serif; }
+main, footer { padding-inline:var(--margem); }
 a { color:inherit; }
 :focus-visible { outline:3px solid var(--azul); outline-offset:3px; }
 img { max-width:100%; display:block; }
-h1,h2,.marca { font-family:var(--titulo); font-stretch:112%; line-height:1.08; letter-spacing:-.02em; }
-/* cabeçalho suspenso entre dois pilares, em referência ao MASP */
-.topo { margin:0 0 40px; padding:56px 24px 24px; border-inline:18px solid var(--bordo); border-bottom:6px solid var(--tinta); }
-.marca { display:block; font-size:clamp(2.8rem,10vw,8rem); font-weight:800; text-decoration:none; }
-.topo p { margin:8px 0 0; }
-.filtros { display:flex; flex-wrap:wrap; gap:8px; margin-bottom:32px; }
-button,.botao { font:600 .9rem var(--titulo); padding:8px 14px; border:1.5px solid var(--tinta); background:none; color:var(--tinta); cursor:pointer; text-decoration:none; }
-button[aria-pressed=true],.botao:hover { background:var(--tinta); color:var(--fundo); }
-.grade { display:grid; grid-template-columns:repeat(auto-fill,minmax(min(100%,300px),1fr)); gap:48px 28px; grid-auto-flow:dense; }
-.card { display:flex; flex-direction:column; align-items:flex-start; gap:10px; border-top:1px solid var(--tinta); padding-top:14px; }
+h1, h2, .marca { font-family:var(--titulo); line-height:1.05; letter-spacing:-.02em; }
+
+/* cabeçalho: um pórtico em bordô, com o vão livre no meio */
+.topo { position:relative; padding:calc(var(--margem) + 72px) var(--margem) 28px; }
+.topo::before { content:""; position:absolute; top:0; left:var(--margem); right:var(--margem); height:56px; border:14px solid var(--bordo); border-bottom:0; }
+.marca { display:block; font-size:clamp(3.4rem,17vw,15rem); font-weight:800; font-stretch:125%; line-height:.85; letter-spacing:-.05em; text-decoration:none; }
+.topo p { margin:18px 0 0; max-width:38ch; }
+
+/* filtros */
+.filtros { position:sticky; top:0; z-index:5; display:flex; flex-wrap:wrap; gap:4px 24px; margin:0 calc(var(--margem) * -1) 32px; padding:14px var(--margem); background:rgba(248,247,244,.92); backdrop-filter:blur(8px); border-bottom:1px solid var(--tinta); }
+button { font:700 .78rem var(--titulo); letter-spacing:.09em; text-transform:uppercase; padding:4px 0; border:0; border-bottom:2px solid transparent; background:none; color:var(--tinta); cursor:pointer; }
+button:hover, button[aria-pressed=true] { border-bottom-color:var(--bordo); }
+
+/* grade de fotos */
+.grade { display:grid; grid-template-columns:repeat(auto-fill,minmax(min(100%,300px),1fr)); gap:56px 20px; grid-auto-flow:dense; }
+.card { display:flex; flex-direction:column; align-items:flex-start; gap:8px; }
 .card[hidden] { display:none; }
-.card>* { margin:0; }
-.card img { width:100%; aspect-ratio:4/3; object-fit:cover; }
-.card h2 { font-size:1.35rem; }
-.card h2 a { text-decoration:none; }
-.autoral { background:var(--azul); color:var(--fundo); border:0; padding:24px; }
-.autoral h2 { font-size:clamp(1.8rem,3vw,2.6rem); }
-@media (min-width:720px) { .autoral:first-child { grid-column:span 2; } }
-.meta,time { font-size:.88rem; }
-.tag { display:inline-block; margin-left:6px; padding:0 8px; background:var(--azul); color:#fff; }
-.tag[data-t="Patrimônio"],.tag[data-t="Arte"],.tag[data-t="Design de Interiores"] { background:var(--bordo); }
-.tag[data-t="Meio Ambiente"],.tag[data-t="Urbanismo"] { background:var(--oliva); }
-.autoral .tag { outline:1px solid var(--fundo); }
-.texto { max-width:68ch; margin:auto; }
-.texto h1 { font-size:clamp(2.2rem,6vw,4rem); }
+.card > * { margin:0; }
+.card img { width:100%; aspect-ratio:4/5; object-fit:cover; filter:saturate(.85); transition:filter .6s; }
+.card:nth-child(3n+2) img { aspect-ratio:1; }
+.card:nth-child(3n) img { aspect-ratio:3/4; }
+.card:hover img { filter:none; }
+.card h2 { font-size:1.2rem; font-weight:700; }
+.card > p:not(.meta) { font-size:.92rem; display:-webkit-box; -webkit-line-clamp:3; -webkit-box-orient:vertical; overflow:hidden; }
+.card:first-child { grid-column:1 / -1; }
+.card:first-child img { aspect-ratio:21/9; }
+.card:first-child h2 { font-size:clamp(2rem,5vw,4.2rem); max-width:20ch; }
+@media (min-width:700px) {
+  .card:nth-child(7n+4):not(:first-child) { grid-column:span 2; }
+  .card:nth-child(7n+4):not(:first-child) img { aspect-ratio:16/10; }
+}
+
+/* sem foto: vira um cartaz de cor */
+.card:not(:has(img)) { padding:24px; min-height:340px; color:var(--fundo); background:var(--azul); }
+.card:not(:has(img)) h2 { margin-block:auto; font-size:1.7rem; }
+.card[data-cat="Patrimônio"]:not(:has(img)), .card[data-cat="Arte"]:not(:has(img)), .card[data-cat="Design de Interiores"]:not(:has(img)) { background:var(--bordo); }
+.card[data-cat="Meio Ambiente"]:not(:has(img)), .card[data-cat="Urbanismo"]:not(:has(img)) { background:var(--oliva); }
+
+.meta { font:.78rem var(--titulo); letter-spacing:.04em; }
+time { font-size:.85rem; }
+.tag { margin-left:8px; font:700 .72rem var(--titulo); letter-spacing:.09em; text-transform:uppercase; color:var(--azul); }
+.tag[data-t="Patrimônio"], .tag[data-t="Arte"], .tag[data-t="Design de Interiores"] { color:var(--bordo); }
+.tag[data-t="Meio Ambiente"], .tag[data-t="Urbanismo"] { color:var(--oliva); }
+.card:not(:has(img)) .tag { color:inherit; }
+.botao { margin-top:6px; padding-bottom:2px; font:700 .78rem var(--titulo); letter-spacing:.07em; text-transform:uppercase; text-decoration:none; border-bottom:2px solid var(--bordo); }
+.botao::after { content:" ↗"; }
+.botao:hover { color:var(--bordo); }
+.card:not(:has(img)) .botao { border-color:currentColor; }
+.card:not(:has(img)) .botao:hover { color:inherit; }
+
+/* página do artigo */
+.texto { max-width:68ch; margin:0 auto; font-size:1.125rem; }
+.texto h1 { font-size:clamp(2.4rem,7vw,5rem); }
+.texto img { width:100%; aspect-ratio:16/9; object-fit:cover; margin:32px 0; }
 .sub { font-size:1.35rem; }
-footer { margin-top:80px; padding:24px 0; border-top:6px solid var(--tinta); font-size:.9rem; }
+
+footer { margin-top:96px; padding-block:24px; border-top:14px solid var(--bordo); font-size:.85rem; }
+@media (prefers-reduced-motion:reduce) { * { transition:none !important; } }
