@@ -10,7 +10,7 @@ const { Content } = await render(artigo);
 ---
 <Base titulo={a.titulo} descricao={a.resumo}>
   <article class="texto">
-    <p class="meta"><b>Artigo do portal</b> <span class="tag" data-t={a.categoria}>{a.categoria}</span></p>
+    <p class="meta">Curadoria de Vão Livre <span class="tag" data-t={a.categoria}>{a.categoria}</span></p>
     <h1>{a.titulo}</h1>
     {a.subtitulo && <p class="sub">{a.subtitulo}</p>}
     <time>{a.data.toLocaleDateString('pt-BR', { timeZone: 'UTC', dateStyle: 'long' })}</time>
