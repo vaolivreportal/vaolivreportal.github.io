@@ -1,6 +1,6 @@
 backend:
   name: github
-  repo: SEU-USUARIO/SEU-REPOSITORIO   # <-- TROQUE AQUI
+  repo: mariaeduardapadilha/portal   # <-- TROQUE AQUI
   branch: main
 publish_mode: editorial_workflow     # rascunhos não gastam créditos do Netlify
 locale: pt
