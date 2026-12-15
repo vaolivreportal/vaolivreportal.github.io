@@ -1,7 +1,7 @@
 ---
 titulo: 'Antes da forma, o pertencimento: o olhar jovem que repensa a reconstrução'
 subtitulo: Desenvolvido fora da sala de aula para o Inspireli Awards 2026, o projeto Breath of the Earth, de Maria Eduarda Padilha Filipus, conquista o primeiro lugar na área de Arquitetura, Engenharias e Tecnologia do XXII ETIC ao unir taipa de pilão, resiliência sísmica e reconstrução social no Alto Atlas marroquino.
-data: 2026-12-15
+data: 2026-12-16
 categoria: Arquitetura
 capa: /uploads/Design sem nome (9).png
 resumo: Concebido de forma independente para o Inspireli Awards 2026 e vencedor do primeiro lugar em sua área no XXII Encontro Toledo de Iniciação Científica (ETIC), o projeto Breath of the Earth, da estudante da FCT/UNESP Maria Eduarda Padilha Filipus, propõe uma "infraestrutura de cura comunitária" para a comuna rural de Ijoukak, no Alto Atlas marroquino. Ao unir taipa de pilão, segurança sísmica, capacitação local e elementos como o cobogó brasileiro, a proposta mostra como a arquitetura pode atuar na reconstrução social e na preservação cultural após desastres.
