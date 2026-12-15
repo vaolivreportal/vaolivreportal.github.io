@@ -121,3 +121,26 @@ footer { margin-top:96px; padding-block:24px; border-top:14px solid var(--bordo)
 .fundo.on { opacity:1; animation:aproximar 14s ease-out forwards; }
 @keyframes aproximar { from { transform:scale(1); } to { transform:scale(1.08); } }
 @media (prefers-reduced-motion:reduce) { .fundo.on { animation:none; } }
+
+/* capa de tela cheia */
+.capa { position:relative; overflow:hidden; display:flex; flex-direction:column; min-height:88svh; margin:0 calc(var(--margem) * -1) 24px; padding:28px var(--margem) 22vh; color:#F8F7F4; background:var(--azul); border-top:14px solid var(--bordo); }
+.capa::after { content:""; position:absolute; inset:0; z-index:1; background:linear-gradient(to bottom, rgba(26,26,26,.55), rgba(26,26,26,.2) 50%, rgba(248,247,244,.6) 85%, var(--fundo)); }
+.capa > :not(.fundo):not(.capa-rolar) { position:relative; z-index:2; }
+.capa-topo { display:flex; justify-content:space-between; gap:16px; font:700 .75rem var(--titulo); letter-spacing:.12em; text-transform:uppercase; }
+.capa-topo nav { display:flex; gap:24px; }
+.capa-topo a { text-decoration:none; border-bottom:1px solid transparent; }
+.capa-topo a:hover { border-bottom-color:currentColor; }
+.capa-conteudo { margin-top:auto; }
+.capa-sobre { margin:0 0 12px; font:700 .8rem var(--titulo); letter-spacing:.16em; text-transform:uppercase; }
+.capa-titulo { display:flex; flex-wrap:wrap; align-items:baseline; gap:0 .18em; margin:0; font-size:clamp(4.5rem,19vw,19rem); line-height:.82; }
+.capa-titulo span { font-family:var(--titulo); font-weight:800; font-stretch:125%; letter-spacing:-.05em; }
+.capa-titulo em { font:italic 400 1em/.82 'Instrument Serif','Source Serif 4',Georgia,serif; letter-spacing:-.03em; }
+.capa-texto { max-width:40ch; margin:28px 0 0; font-size:clamp(1.05rem,1.6vw,1.35rem); }
+.capa-rolar { position:absolute; left:var(--margem); bottom:24px; z-index:2; color:var(--tinta); font:700 .75rem var(--titulo); letter-spacing:.12em; text-transform:uppercase; text-decoration:none; }
+.capa-rolar::after { content:""; display:block; width:1px; height:40px; margin-top:8px; background:currentColor; transform-origin:top; animation:linha 2s ease-in-out infinite; }
+@keyframes linha { 0% { transform:scaleY(0); } 50% { transform:scaleY(1); } 100% { transform:scaleY(1); opacity:0; } }
+@supports (animation-timeline: view()) {
+  .capa-conteudo { animation:sair linear both; animation-timeline:view(); animation-range:exit 0% exit 80%; }
+  @keyframes sair { to { transform:translateY(-14vh); opacity:0; } }
+}
+@media (prefers-reduced-motion:reduce) { .capa-conteudo, .capa-rolar::after { animation:none !important; } }
