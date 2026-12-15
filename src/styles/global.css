@@ -122,3 +122,20 @@ footer { margin-top:96px; padding-block:24px; border-top:14px solid var(--bordo)
 @keyframes aproximar { from { transform:scale(1); } to { transform:scale(1.08); } }
 @media (prefers-reduced-motion:reduce) { .fundo.on { animation:none; } }
 
+
+/* barra de ferramentas */
+.barra { display:flex; justify-content:space-between; align-items:center; gap:12px; padding:14px var(--margem); border-bottom:1px solid var(--tinta); }
+.destaque { padding:10px 18px; background:var(--bordo); color:var(--fundo); font:700 .8rem var(--titulo); letter-spacing:.09em; text-transform:uppercase; text-decoration:none; }
+.destaque::after { content:" →"; }
+.destaque:hover { background:var(--tinta); }
+.ferramentas { display:flex; gap:10px; }
+.ferramentas button { padding:8px 14px; border:1.5px solid var(--tinta); }
+.sobre h2 { margin-top:2em; font-size:1.6rem; }
+html[lang="en"] [data-lang="pt"], html:not([lang="en"]) [data-lang="en"] { display:none; }
+
+/* modo escuro em azul petróleo */
+:root[data-tema="escuro"] { color-scheme:dark; --fundo:#0D2B33; --tinta:#E6EEEC; --azul:#8DBFCF; --bordo:#D07A86; --oliva:#A9BF72; }
+[data-tema="escuro"] .janela { background:#123A44; }
+[data-tema="escuro"] .filtros { background:rgba(13,43,51,.92); }
+[data-tema="escuro"] .panorama { color:#F8F7F4; background:#123A44; }
+[data-tema="escuro"] .folha-texto { background:linear-gradient(90deg,rgba(0,0,0,.3),transparent 8%); }
