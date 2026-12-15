@@ -1,0 +1,33 @@
+:root { --fundo:#F8F7F4; --tinta:#1A1A1A; --azul:#1B2A4A; --bordo:#6E1E2A; --oliva:#4A5D23; --titulo:'Archivo',Arial,sans-serif; }
+* { box-sizing:border-box; }
+body { margin:0 auto; max-width:1240px; padding:0 clamp(16px,4vw,48px); background:var(--fundo); color:var(--tinta); font:1.0625rem/1.6 'Source Serif 4',Georgia,serif; }
+a { color:inherit; }
+:focus-visible { outline:3px solid var(--azul); outline-offset:3px; }
+img { max-width:100%; display:block; }
+h1,h2,.marca { font-family:var(--titulo); font-stretch:112%; line-height:1.08; letter-spacing:-.02em; }
+/* cabeçalho suspenso entre dois pilares, em referência ao MASP */
+.topo { margin:0 0 40px; padding:56px 24px 24px; border-inline:18px solid var(--bordo); border-bottom:6px solid var(--tinta); }
+.marca { display:block; font-size:clamp(2.8rem,10vw,8rem); font-weight:800; text-decoration:none; }
+.topo p { margin:8px 0 0; }
+.filtros { display:flex; flex-wrap:wrap; gap:8px; margin-bottom:32px; }
+button,.botao { font:600 .9rem var(--titulo); padding:8px 14px; border:1.5px solid var(--tinta); background:none; color:var(--tinta); cursor:pointer; text-decoration:none; }
+button[aria-pressed=true],.botao:hover { background:var(--tinta); color:var(--fundo); }
+.grade { display:grid; grid-template-columns:repeat(auto-fill,minmax(min(100%,300px),1fr)); gap:48px 28px; grid-auto-flow:dense; }
+.card { display:flex; flex-direction:column; align-items:flex-start; gap:10px; border-top:1px solid var(--tinta); padding-top:14px; }
+.card[hidden] { display:none; }
+.card>* { margin:0; }
+.card img { width:100%; aspect-ratio:4/3; object-fit:cover; }
+.card h2 { font-size:1.35rem; }
+.card h2 a { text-decoration:none; }
+.autoral { background:var(--azul); color:var(--fundo); border:0; padding:24px; }
+.autoral h2 { font-size:clamp(1.8rem,3vw,2.6rem); }
+@media (min-width:720px) { .autoral:first-child { grid-column:span 2; } }
+.meta,time { font-size:.88rem; }
+.tag { display:inline-block; margin-left:6px; padding:0 8px; background:var(--azul); color:#fff; }
+.tag[data-t="Patrimônio"],.tag[data-t="Arte"],.tag[data-t="Design de Interiores"] { background:var(--bordo); }
+.tag[data-t="Meio Ambiente"],.tag[data-t="Urbanismo"] { background:var(--oliva); }
+.autoral .tag { outline:1px solid var(--fundo); }
+.texto { max-width:68ch; margin:auto; }
+.texto h1 { font-size:clamp(2.2rem,6vw,4rem); }
+.sub { font-size:1.35rem; }
+footer { margin-top:80px; padding:24px 0; border-top:6px solid var(--tinta); font-size:.9rem; }

@@ -1,0 +1,80 @@
+---
+import { getCollection } from 'astro:content';
+import Base from '../layouts/Base.astro';
+const artigos = (await getCollection('artigos')).sort((a, b) => +b.data.data - +a.data.data);
+const filtros = ['Todos', 'Artigos Autorais', 'Arquitetura', 'Urbanismo', 'Patrimônio', 'Design de Interiores', 'Arte', 'Meio Ambiente'];
+---
+<Base>
+  <nav class="filtros" aria-label="Filtrar por categoria">
+    {filtros.map((f, i) => <button type="button" data-filtro={f} aria-pressed={i === 0 ? 'true' : 'false'}>{f}</button>)}
+  </nav>
+  <div class="grade" id="grade" data-remoto={import.meta.env.PUBLIC_FEED_URL ?? ''}>
+    {artigos.map(({ id, data: a }) => (
+      <article class="card autoral" data-cat={a.categoria}>
+        {a.capa && <img src={a.capa} alt="" loading="lazy" />}
+        <p class="meta"><b>Artigo do portal</b> <span class="tag" data-t={a.categoria}>{a.categoria}</span></p>
+        <h2><a href={`/artigos/${id}/`}>{a.titulo}</a></h2>
+        <p>{a.resumo}</p>
+        <time>{a.data.toLocaleDateString('pt-BR', { timeZone: 'UTC' })}</time>
+      </article>
+    ))}
+  </div>
+  <p id="vazio" hidden>Ainda não há publicações nesta categoria.</p>
+</Base>
+
+<script>
+  import local from '../data/feed.json';
+  type Item = { titulo: string; link: string; fonte: string; resumo: string; imagem: string | null; data: string; categoria: string };
+  const grade = document.getElementById('grade')!;
+  let atual = 'Todos';
+
+  const el = (tag: string, texto = '', classe = '') => {
+    const e = document.createElement(tag);
+    e.textContent = texto;
+    e.className = classe;
+    return e;
+  };
+  function filtrar() {
+    let n = 0;
+    grade.querySelectorAll<HTMLElement>('.card').forEach((c) => {
+      const ok = atual === 'Todos' || (atual === 'Artigos Autorais' ? c.classList.contains('autoral') : c.dataset.cat === atual);
+      c.hidden = !ok;
+      if (ok) n++;
+    });
+    document.getElementById('vazio')!.hidden = n > 0;
+  }
+  function desenhar(itens: Item[]) {
+    grade.querySelectorAll('.curadoria').forEach((c) => c.remove());
+    for (const i of itens) {
+      if (!i.link.startsWith('http')) continue;
+      const card = el('article', '', 'card curadoria');
+      card.dataset.cat = i.categoria;
+      if (i.imagem) {
+        const img = el('img') as HTMLImageElement;
+        img.src = i.imagem; img.alt = ''; img.loading = 'lazy'; img.referrerPolicy = 'no-referrer';
+        img.onerror = () => img.remove();
+        card.append(img);
+      }
+      const meta = el('p', `Curadoria de ${i.fonte} `, 'meta');
+      const tag = el('span', i.categoria, 'tag');
+      tag.dataset.t = i.categoria;
+      meta.append(tag);
+      const a = el('a', 'Ler na fonte original', 'botao') as HTMLAnchorElement;
+      a.href = i.link; a.target = '_blank'; a.rel = 'noopener noreferrer';
+      card.append(meta, el('h2', i.titulo), el('p', i.resumo), el('time', new Date(i.data).toLocaleDateString('pt-BR')), a);
+      grade.append(card);
+    }
+    filtrar();
+  }
+
+  document.querySelectorAll<HTMLButtonElement>('[data-filtro]').forEach((b) =>
+    b.addEventListener('click', () => {
+      atual = b.dataset.filtro!;
+      document.querySelectorAll('[data-filtro]').forEach((o) => o.setAttribute('aria-pressed', String(o === b)));
+      filtrar();
+    }));
+
+  desenhar(local as Item[]);
+  const remoto = grade.dataset.remoto;
+  if (remoto) fetch(remoto).then((r) => (r.ok ? r.json() : Promise.reject())).then(desenhar).catch(() => {});
+</script>

@@ -1,0 +1,23 @@
+---
+import '../styles/global.css';
+const { titulo = 'Vão Livre', descricao = 'Arquitetura, urbanismo, patrimônio, interiores, meio ambiente e artes visuais.' } = Astro.props;
+---
+<!doctype html>
+<html lang="pt-BR">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>{titulo}</title>
+  <meta name="description" content={descricao} />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Archivo:wdth,wght@62..125,400..800&family=Source+Serif+4:opsz,wght@8..60,400;8..60,600&display=swap" rel="stylesheet" />
+</head>
+<body>
+  <header class="topo">
+    <a href="/" class="marca">Vão Livre</a>
+    <p>Arquitetura, cidade, memória e artes visuais</p>
+  </header>
+  <main><slot /></main>
+  <footer>Os conteúdos de curadoria pertencem às respectivas fontes.</footer>
+</body>
+</html>

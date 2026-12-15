@@ -1,0 +1,43 @@
+backend:
+  name: github
+  repo: SEU-USUARIO/SEU-REPOSITORIO   # <-- TROQUE AQUI
+  branch: main
+publish_mode: editorial_workflow     # rascunhos não gastam créditos do Netlify
+locale: pt
+media_folder: public/uploads
+public_folder: /uploads
+
+collections:
+  - name: artigos
+    label: Artigos autorais
+    label_singular: artigo
+    folder: src/content/artigos
+    create: true
+    slug: "{{slug}}"
+    fields:
+      - { label: Título, name: titulo, widget: string }
+      - { label: Subtítulo, name: subtitulo, widget: string, required: false }
+      - { label: Data de publicação, name: data, widget: datetime, format: "YYYY-MM-DD", date_format: "DD/MM/YYYY", time_format: false }
+      - { label: Categoria, name: categoria, widget: select, options: [Arquitetura, Urbanismo, Patrimônio, Design de Interiores, Meio Ambiente, Arte] }
+      - { label: Imagem de capa, name: capa, widget: image, required: false }
+      - { label: Resumo, name: resumo, widget: text }
+      - { label: Texto, name: body, widget: markdown }
+
+  - name: config
+    label: Configurações
+    publish: true
+    files:
+      - name: feeds
+        label: Fontes RSS da curadoria
+        file: src/data/feeds.json
+        fields:
+          - { label: Máximo de itens por fonte, name: maxPorFonte, widget: number, value_type: int, min: 1, max: 50 }
+          - label: Fontes
+            name: fontes
+            widget: list
+            summary: "{{fields.nome}} ({{fields.categoria}})"
+            fields:
+              - { label: Nome, name: nome, widget: string }
+              - { label: Endereço do RSS, name: url, widget: string, pattern: ["^https?://", "Comece com http:// ou https://"] }
+              - { label: Categoria, name: categoria, widget: select, options: [Arquitetura, Urbanismo, Patrimônio, Design de Interiores, Meio Ambiente, Arte] }
+              - { label: Ativa, name: ativo, widget: boolean, default: true }
