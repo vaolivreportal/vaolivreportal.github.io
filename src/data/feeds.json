@@ -1,65 +1,41 @@
 {
-  "maxPorFonte": 12,
+  "maxPorFonte": 8,
   "fontes": [
-    {
-      "nome": "ArchDaily Brasil",
-      "url": "https://www.archdaily.com.br/br/rss",
-      "categoria": "Arquitetura",
-      "ativo": true
-    },
-    {
-      "nome": "ArchDaily",
-      "url": "https://www.archdaily.com/rss",
-      "categoria": "Arquitetura",
-      "ativo": true
-    },
-    {
-      "nome": "Dezeen",
-      "url": "https://www.dezeen.com/feed/",
-      "categoria": "Design de Interiores",
-      "ativo": true
-    },
-    {
-      "nome": "Dezeen Entrevistas",
-      "url": "https://www.dezeen.com/interviews/feed/",
-      "categoria": "Arquitetura",
-      "ativo": true
-    },
-    {
-      "nome": "Mongabay Brasil",
-      "url": "https://brasil.mongabay.com/feed/",
-      "categoria": "Meio Ambiente",
-      "ativo": true
-    },
-    {
-      "nome": "Arte!Brasileiros",
-      "url": "https://artebrasileiros.com.br/feed/",
-      "categoria": "Arte",
-      "ativo": true
-    },
-    {
-      "nome": "Colossal",
-      "url": "https://www.thisiscolossal.com/feed/",
-      "categoria": "Arte",
-      "ativo": true
-    },
-    {
-      "nome": "The Art Newspaper",
-      "url": "https://www.theartnewspaper.com/rss.xml",
-      "categoria": "Arte",
-      "ativo": true
-    },
-    {
-      "nome": "Hyperallergic",
-      "url": "https://hyperallergic.com/feed/",
-      "categoria": "Arte",
-      "ativo": true
-    },
-    {
-      "nome": "Architizer",
-      "url": "https://architizer.com/",
-      "categoria": "Arquitetura",
-      "ativo": true
-    }
+    { "nome": "ArchDaily Brasil", "url": "https://www.archdaily.com.br/br/rss", "categoria": "Arquitetura", "ativo": true },
+    { "nome": "ArchDaily", "url": "https://www.archdaily.com/rss", "categoria": "Arquitetura", "ativo": true },
+    { "nome": "Archinect", "url": "https://archinect.com/feed", "categoria": "Arquitetura", "ativo": true },
+    { "nome": "Architizer", "url": "https://architizer.com/blog/feed/", "categoria": "Arquitetura", "ativo": true },
+    { "nome": "designboom", "url": "https://www.designboom.com/feed/", "categoria": "Arquitetura", "ativo": true },
+    { "nome": "The Architect's Newspaper", "url": "https://www.archpaper.com/feed/", "categoria": "Arquitetura", "ativo": true },
+    { "nome": "Arcoweb", "url": "https://arcoweb.com.br/feed/", "categoria": "Arquitetura", "ativo": true },
+    { "nome": "Dezeen Entrevistas", "url": "https://www.dezeen.com/interviews/feed/", "categoria": "Arquitetura", "ativo": true },
+    { "nome": "Next City", "url": "https://nextcity.org/feed", "categoria": "Urbanismo", "ativo": true },
+    { "nome": "The Dirt", "url": "https://dirt.asla.org/feed/", "categoria": "Urbanismo", "ativo": true },
+    { "nome": "Caos Planejado", "url": "https://caosplanejado.com/feed/", "categoria": "Urbanismo", "ativo": true },
+    { "nome": "WRI Brasil", "url": "https://www.wribrasil.org.br/feed", "categoria": "Urbanismo", "ativo": true },
+    { "nome": "Streetsblog USA", "url": "https://usa.streetsblog.org/feed/", "categoria": "Urbanismo", "ativo": true },
+    { "nome": "Dezeen", "url": "https://www.dezeen.com/feed/", "categoria": "Design de Interiores", "ativo": true },
+    { "nome": "Design Milk", "url": "https://design-milk.com/feed/", "categoria": "Design de Interiores", "ativo": true },
+    { "nome": "Yellowtrace", "url": "https://www.yellowtrace.com.au/feed/", "categoria": "Design de Interiores", "ativo": true },
+    { "nome": "Wallpaper*", "url": "https://www.wallpaper.com/rss", "categoria": "Design de Interiores", "ativo": true },
+    { "nome": "CASACOR", "url": "https://casacor.abril.com.br/feed/", "categoria": "Design de Interiores", "ativo": true },
+    { "nome": "Apartment Therapy", "url": "https://www.apartmenttherapy.com/main.rss", "categoria": "Design de Interiores", "ativo": true },
+    { "nome": "Mongabay Brasil", "url": "https://brasil.mongabay.com/feed/", "categoria": "Meio Ambiente", "ativo": true },
+    { "nome": "Mongabay", "url": "https://news.mongabay.com/feed/", "categoria": "Meio Ambiente", "ativo": true },
+    { "nome": "O Eco", "url": "https://oeco.org.br/feed/", "categoria": "Meio Ambiente", "ativo": true },
+    { "nome": "Envolverde", "url": "https://envolverde.com.br/feed/", "categoria": "Meio Ambiente", "ativo": true },
+    { "nome": "Carbon Brief", "url": "https://www.carbonbrief.org/feed/", "categoria": "Meio Ambiente", "ativo": true },
+    { "nome": "Grist", "url": "https://grist.org/feed/", "categoria": "Meio Ambiente", "ativo": true },
+    { "nome": "Inside Climate News", "url": "https://insideclimatenews.org/feed/", "categoria": "Meio Ambiente", "ativo": true },
+    { "nome": "Yale E360", "url": "https://e360.yale.edu/feed.xml", "categoria": "Meio Ambiente", "ativo": true },
+    { "nome": "Arte!Brasileiros", "url": "https://artebrasileiros.com.br/feed/", "categoria": "Arte", "ativo": true },
+    { "nome": "Select", "url": "https://select.art.br/feed/", "categoria": "Arte", "ativo": true },
+    { "nome": "Artishock", "url": "https://artishockrevista.com/feed/", "categoria": "Arte", "ativo": true },
+    { "nome": "Colossal", "url": "https://www.thisiscolossal.com/feed/", "categoria": "Arte", "ativo": true },
+    { "nome": "The Art Newspaper", "url": "https://www.theartnewspaper.com/rss.xml", "categoria": "Arte", "ativo": true },
+    { "nome": "Artnet News", "url": "https://news.artnet.com/feed", "categoria": "Arte", "ativo": true },
+    { "nome": "ARTnews", "url": "https://www.artnews.com/feed/", "categoria": "Arte", "ativo": true },
+    { "nome": "Artsy", "url": "https://www.artsy.net/rss/news", "categoria": "Arte", "ativo": true },
+    { "nome": "The Brooklyn Rail", "url": "https://brooklynrail.org/feed", "categoria": "Arte", "ativo": true }
   ]
 }
