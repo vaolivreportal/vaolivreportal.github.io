@@ -37,4 +37,6 @@ Fora do universo acadêmico brasileiro, ela também coordena a comunicação e a
 
 Ao vencer o XXII ETIC com uma proposta desenvolvida por iniciativa própria, Maria Eduarda Padilha Filipus sinaliza uma mudança bem-vinda na formação em arquitetura no país. Seu trabalho lembra que a inovação mais necessária nem sempre nasce do espetáculo formal, mas da capacidade de escutar um lugar ferido, respeitar sua identidade e projetar espaços capazes de devolver autonomia a quem os habita.
 
+![](/uploads/Design%20sem%20nome%20(9).png)
+
 > **[Acesse o projeto completo no portfólio da autora ↗](https://mariaeduardapadilhafilipus.netlify.app/)**
