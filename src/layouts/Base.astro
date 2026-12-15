@@ -9,15 +9,85 @@ const { titulo = 'Vão Livre', descricao = 'Arquitetura, urbanismo, patrimônio,
   <meta name="viewport" content="width=device-width, initial-scale=1" />
   <title>{titulo}</title>
   <meta name="description" content={descricao} />
+  <script is:inline>
+    try { document.documentElement.dataset.tema = localStorage.getItem('tema') || 'claro'; if (localStorage.getItem('idioma') === 'en') document.documentElement.lang = 'en'; } catch (e) { document.documentElement.dataset.tema = 'claro'; }
+  </script>
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
   <link href="https://fonts.googleapis.com/css2?family=Archivo:wdth,wght@62..125,400..800&family=Source+Serif+4:opsz,wght@8..60,400;8..60,600&display=swap" rel="stylesheet" />
 </head>
 <body>
+  <div class="barra">
+    <a class="destaque" href="/sobre/">Sobre o Vão Livre</a>
+    <div class="ferramentas">
+      <button type="button" id="idioma" aria-label="Mudar idioma / Change language">EN</button>
+      <button type="button" id="tema">Modo escuro</button>
+    </div>
+  </div>
   <header class="topo">
     <a href="/" class="marca">Vão Livre</a>
     <p>Arquitetura, cidade, memória e artes visuais</p>
   </header>
   <main><slot /></main>
   <footer>Os conteúdos de curadoria pertencem às respectivas fontes.</footer>
+
+  <script is:inline>
+    (function () {
+      var R = document.documentElement, en = false, orig = new WeakMap();
+      var D = {
+        'Arquitetura, cidade, memória e artes visuais': 'Architecture, city, memory and visual arts',
+        'Sobre o Vão Livre': 'About Vão Livre',
+        'Últimas publicações': 'Latest publications', 'Deslize para o lado →': 'Swipe sideways →',
+        'Todos': 'All', 'Arquitetura': 'Architecture', 'Urbanismo': 'Urbanism', 'Patrimônio': 'Heritage',
+        'Design de Interiores': 'Interior design', 'Arte': 'Art', 'Meio Ambiente': 'Environment',
+        'Arquitetura / Urbanismo / Patrimônio / Arte / Design / Meio ambiente /': 'Architecture / Urbanism / Heritage / Art / Design / Environment /',
+        'Olhar a cidade, a arte e a memória com calma.': 'Looking at the city, art and memory, slowly.',
+        'Ler na fonte original': 'Read at the source',
+        'Ainda não há publicações nesta categoria.': 'No publications in this category yet.',
+        'Os conteúdos de curadoria pertencem às respectivas fontes.': 'Curated content belongs to the respective sources.'
+      };
+      var M = { janeiro: 'January', fevereiro: 'February', 'março': 'March', abril: 'April', maio: 'May', junho: 'June', julho: 'July', agosto: 'August', setembro: 'September', outubro: 'October', novembro: 'November', dezembro: 'December' };
+      function tr(s) {
+        var t = s.trim();
+        if (D[t]) return s.replace(t, D[t]);
+        if (t.indexOf('Curadoria de ') === 0) return s.replace('Curadoria de ', 'Curated by ');
+        if (t.indexOf('Edição de ') === 0) return s.replace('Edição de ', 'Edition of ').replace(/(\d{1,2}) de (\S+) de (\d{4})/, function (m, d, mo, y) { return (M[mo] || mo) + ' ' + d + ', ' + y; });
+        return s;
+      }
+      function varrer(raiz) {
+        var w = document.createTreeWalker(raiz, NodeFilter.SHOW_TEXT), n, lista = [];
+        while ((n = w.nextNode())) lista.push(n);
+        lista.forEach(function (n) {
+          if (n.parentNode && n.parentNode.closest && n.parentNode.closest('script,style')) return;
+          var o = orig.has(n) ? orig.get(n) : n.nodeValue;
+          if (en) { var t = tr(o); if (t !== o) { orig.set(n, o); n.nodeValue = t; } }
+          else if (orig.has(n)) { n.nodeValue = orig.get(n); orig.delete(n); }
+        });
+      }
+      new MutationObserver(function (ms) {
+        if (!en) return;
+        ms.forEach(function (m) { m.addedNodes.forEach(function (a) { varrer(a.nodeType === 3 ? a.parentNode : a); }); });
+      }).observe(document.body, { childList: true, subtree: true });
+
+      var bi = document.getElementById('idioma'), bt = document.getElementById('tema');
+      function rotulos() {
+        var escuro = R.dataset.tema === 'escuro';
+        bi.textContent = en ? 'PT' : 'EN';
+        bt.textContent = en ? (escuro ? 'Light mode' : 'Dark mode') : (escuro ? 'Modo claro' : 'Modo escuro');
+      }
+      function idioma(e) {
+        en = e; R.lang = e ? 'en' : 'pt-BR';
+        varrer(document.body); rotulos();
+        try { localStorage.setItem('idioma', e ? 'en' : 'pt'); } catch (x) {}
+      }
+      bi.onclick = function () { idioma(!en); };
+      bt.onclick = function () {
+        R.dataset.tema = R.dataset.tema === 'escuro' ? 'claro' : 'escuro';
+        rotulos();
+        try { localStorage.setItem('tema', R.dataset.tema); } catch (x) {}
+      };
+      var salvo = null; try { salvo = localStorage.getItem('idioma'); } catch (x) {}
+      idioma(salvo === 'en');
+    })();
+  </script>
 </body>
 </html>
