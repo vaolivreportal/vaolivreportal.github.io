@@ -21,6 +21,14 @@ collections:
       - { label: Imagem de capa, name: capa, widget: image, required: false }
       - { label: "Texto alternativo da capa (descreva a imagem para quem não enxerga)", name: capaAlt, widget: string, required: false }
       - { label: "Crédito da imagem (autor, fonte e licença)", name: credito, widget: string, required: false }
+      - label: Ficha do projeto (opcional)
+        name: ficha
+        widget: list
+        required: false
+        summary: "{{fields.rotulo}}: {{fields.valor}}"
+        fields:
+          - { label: Rótulo, name: rotulo, widget: string, hint: "Ex.: Local, Ano, Arquiteto, Artista, Acervo" }
+          - { label: Valor, name: valor, widget: string }
       - { label: Resumo, name: resumo, widget: text }
       - { label: Texto, name: body, widget: markdown }
 
