@@ -10,6 +10,8 @@ const artigos = defineCollection({
     data: z.coerce.date(),
     categoria: z.enum(['Arquitetura', 'Urbanismo', 'Patrimônio', 'Design de Interiores', 'Meio Ambiente', 'Arte']),
     capa: z.string().optional(),
+    capaAlt: z.string().optional(),
+    credito: z.string().optional(),
     resumo: z.string(),
   }),
 });
