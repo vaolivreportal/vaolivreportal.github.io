@@ -17,16 +17,16 @@ jobs:
         with: { node-version: 22 }
       - run: npm install --no-audit --no-fund
       - run: npm run feeds
-      - name: Salvar feed.json
+      - name: Salvar dados
         env:
           DEPLOY: ${{ vars.DEPLOY_A_CADA_ATUALIZACAO }}
         run: |
-          git diff --quiet -- src/data/feed.json && exit 0
+          git add src/data/feed.json src/data/arquivo.json
+          git diff --cached --quiet && exit 0
           MSG="chore: atualiza curadoria"
           [ "$DEPLOY" = "true" ] || MSG="$MSG [skip netlify]"
           git config user.name "github-actions[bot]"
           git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
-          git add src/data/feed.json
           git commit -m "$MSG"
           git pull --rebase
           git push
