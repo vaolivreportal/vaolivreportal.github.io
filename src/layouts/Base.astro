@@ -4,6 +4,8 @@ import { getCollection } from 'astro:content';
 const { titulo = 'Vão Livre', descricao = 'Arquitetura, urbanismo, patrimônio, interiores, meio ambiente e artes visuais.' } = Astro.props;
 const proprios = (await getCollection('artigos')).map(({ id, data: a }) => ({ titulo: a.titulo, link: `/artigos/${id}/`, fonte: 'Vão Livre', categoria: a.categoria, data: a.data.toISOString(), resumo: a.resumo }));
 const arquivo = (import.meta.env.PUBLIC_FEED_URL ?? '').replace('feed.json', 'arquivo.json');
+const NEWSLETTER = ''; // endereço do formulário do serviço de newsletter (veja as instruções)
+const editoriais = ['Arquitetura', 'Urbanismo', 'Patrimônio', 'Design de Interiores', 'Arte', 'Meio Ambiente'];
 ---
 <!doctype html>
 <html lang="pt-BR">
@@ -16,20 +18,30 @@ const arquivo = (import.meta.env.PUBLIC_FEED_URL ?? '').replace('feed.json', 'ar
     try { document.documentElement.dataset.tema = localStorage.getItem('tema') || 'claro'; if (localStorage.getItem('idioma') === 'en') document.documentElement.lang = 'en'; } catch (e) { document.documentElement.dataset.tema = 'claro'; }
   </script>
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
-  <link href="https://fonts.googleapis.com/css2?family=Archivo:wdth,wght@62..125,400..800&family=Source+Serif+4:opsz,wght@8..60,400;8..60,600&display=swap" rel="stylesheet" />
+  <link href="https://fonts.googleapis.com/css2?family=Archivo:wdth,wght@62..125,400..800&family=Instrument+Serif:ital@0;1&family=Source+Serif+4:ital,opsz,wght@0,8..60,400;0,8..60,600;1,8..60,400&display=swap" rel="stylesheet" />
 </head>
 <body>
   <a class="pular" href="#conteudo"><span data-lang="pt">Pular para o conteúdo</span><span data-lang="en">Skip to content</span></a>
   <div class="barra">
+    <button type="button" class="menu-btn" id="menu-btn" aria-expanded="false" aria-controls="gaveta">Menu</button>
     <a class="destaque" href="/sobre/">Sobre o Vão Livre</a>
     <div class="ferramentas">
-      <button type="button" id="lupa" aria-label="Buscar">
+      <button type="button" id="lupa" aria-label="Buscar" title="Ctrl + K">
         <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" aria-hidden="true"><circle cx="10.5" cy="10.5" r="6.5" /><path d="M15.5 15.5 21 21" /></svg>
       </button>
       <button type="button" id="idioma" aria-label="Mudar idioma / Change language">EN</button>
       <button type="button" id="tema">Modo escuro</button>
     </div>
   </div>
+
+  <dialog id="gaveta" class="gaveta" aria-label="Menu">
+    <div class="gaveta-topo"><span>Vão Livre</span><button type="button" class="gaveta-x" aria-label="Fechar menu">✕</button></div>
+    <nav aria-label="Menu principal">
+      <a href="/">Início</a>
+      {editoriais.map((e) => <a href={`/#cat-${encodeURIComponent(e)}`}>{e}</a>)}
+      <a href="/sobre/">Sobre o Vão Livre</a>
+    </nav>
+  </dialog>
 
   <dialog id="busca" class="busca" aria-label="Buscar" data-arquivo={arquivo} data-proprios={JSON.stringify(proprios)}>
     <div class="busca-campo">
@@ -48,10 +60,44 @@ const arquivo = (import.meta.env.PUBLIC_FEED_URL ?? '').replace('feed.json', 'ar
     {Astro.url.pathname === '/' && <h1 class="oculto">Vão Livre: curadoria de arquitetura, urbanismo, patrimônio, arte e meio ambiente</h1>}
     <slot />
   </main>
+
   <footer>
-    <span data-lang="pt">Os conteúdos de curadoria pertencem às respectivas fontes.</span>
-    <span data-lang="en">Curated content belongs to the respective sources.</span>
-    · <a href="/privacidade/"><span data-lang="pt">Privacidade, cookies e termos</span><span data-lang="en">Privacy, cookies and terms</span></a>
+    <div class="rodape">
+      <section>
+        <h2><span data-lang="pt">Manifesto</span><span data-lang="en">Manifesto</span></h2>
+        <p class="manifesto">
+          <span data-lang="pt">Um vão livre é o espaço que a estrutura deixa aberto para a cidade passar. Aqui reunimos boas leituras sobre arquitetura, urbanismo, patrimônio, arte e meio ambiente, sempre com crédito e link para a fonte.</span>
+          <span data-lang="en">An open span is the space a structure leaves free for the city to pass through. Here we gather good reading on architecture, urbanism, heritage, art and the environment, always with credit and a link to the source.</span>
+        </p>
+      </section>
+      <nav aria-label="Editoriais">
+        <h2><span data-lang="pt">Editoriais</span><span data-lang="en">Sections</span></h2>
+        <ul>
+          {editoriais.map((e) => <li><a href={`/#cat-${encodeURIComponent(e)}`}>{e}</a></li>)}
+          <li><a href="/sobre/">Sobre o Vão Livre</a></li>
+        </ul>
+      </nav>
+      <section>
+        <h2>Newsletter</h2>
+        <form class="news" id="news" data-endpoint={NEWSLETTER} novalidate>
+          <label class="oculto" for="news-email">E-mail</label>
+          <div class="news-linha">
+            <input id="news-email" type="email" required autocomplete="email" placeholder="seu@email.com" disabled={!NEWSLETTER} />
+            <button type="submit" disabled={!NEWSLETTER}><span data-lang="pt">{NEWSLETTER ? 'Inscrever-se' : 'Em breve'}</span><span data-lang="en">{NEWSLETTER ? 'Subscribe' : 'Coming soon'}</span></button>
+          </div>
+          <p class="news-msg" role="status" aria-live="polite"></p>
+          <small>
+            <span data-lang="pt">Ao se inscrever, você concorda em receber e-mails do Vão Livre e pode cancelar quando quiser.</span>
+            <span data-lang="en">By subscribing, you agree to receive e-mails from Vão Livre and may unsubscribe at any time.</span>
+          </small>
+        </form>
+      </section>
+      <p class="rodape-base">
+        <span data-lang="pt">Os conteúdos de curadoria pertencem às respectivas fontes.</span>
+        <span data-lang="en">Curated content belongs to the respective sources.</span>
+        · <a href="/privacidade/"><span data-lang="pt">Privacidade, cookies e termos</span><span data-lang="en">Privacy, cookies and terms</span></a>
+      </p>
+    </div>
   </footer>
 
   <script is:inline>
@@ -59,7 +105,7 @@ const arquivo = (import.meta.env.PUBLIC_FEED_URL ?? '').replace('feed.json', 'ar
       var R = document.documentElement, en = false, orig = new WeakMap();
       var D = {
         'Arquitetura, cidade, memória e artes visuais': 'Architecture, city, memory and visual arts',
-        'Sobre o Vão Livre': 'About Vão Livre',
+        'Sobre o Vão Livre': 'About Vão Livre', 'Início': 'Home',
         'Últimas publicações': 'Latest publications', 'Deslize para o lado →': 'Swipe sideways →',
         'Todos': 'All', 'Arquitetura': 'Architecture', 'Urbanismo': 'Urbanism', 'Patrimônio': 'Heritage',
         'Design de Interiores': 'Interior design', 'Arte': 'Art', 'Meio Ambiente': 'Environment',
@@ -146,7 +192,7 @@ const arquivo = (import.meta.env.PUBLIC_FEED_URL ?? '').replace('feed.json', 'ar
         if (!dados) return;
         var q = norm(inp.value).split(/\s+/).filter(Boolean);
         lista.replaceChildren();
-        if (!q.length) { info.textContent = en() ? 'Type a word to search' : 'Digite uma palavra para buscar'; return; }
+        if (!q.length) { info.textContent = en() ? 'Type a word to search · Esc to close' : 'Digite uma palavra para buscar · Esc para fechar'; return; }
         var todas = function (campo, i) { return q.every(function (w) { return i[campo].indexOf(w) > -1; }); };
         var achados = dados.filter(function (i) { return todas('_x', i); });
         achados.sort(function (a, b) { return (todas('_t', b) ? 1 : 0) - (todas('_t', a) ? 1 : 0) || b.data.localeCompare(a.data); });
@@ -170,6 +216,9 @@ const arquivo = (import.meta.env.PUBLIC_FEED_URL ?? '').replace('feed.json', 'ar
       document.getElementById('busca-x').onclick = function () { dlg.close(); };
       dlg.addEventListener('click', function (e) { if (e.target === dlg) dlg.close(); });
       inp.addEventListener('input', buscar);
+      document.addEventListener('keydown', function (e) {
+        if ((e.metaKey || e.ctrlKey) && e.key.toLowerCase() === 'k') { e.preventDefault(); if (!dlg.open) document.getElementById('lupa').click(); }
+      });
     })();
   </script>
 
@@ -196,5 +245,7 @@ const arquivo = (import.meta.env.PUBLIC_FEED_URL ?? '').replace('feed.json', 'ar
       document.getElementById('idioma').addEventListener('click', function () { todos(document); });
     })();
   </script>
-</body><script is:inline src="/interacoes.js" defer></script>
+  <script is:inline src="/interacoes.js" defer></script>
+  <script is:inline src="/efeitos.js" defer></script>
+</body>
 </html>
