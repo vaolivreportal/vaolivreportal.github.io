@@ -319,3 +319,30 @@ footer { margin-top:clamp(80px,12vw,160px); padding-block:48px 24px; border-top:
   .rodape { grid-template-columns:1fr; gap:40px; }
   .janela { border-width:8px; }
 }
+
+/* ===== artigo: dados, ficha e sumário ===== */
+.dados { display:flex; flex-wrap:wrap; gap:.3em .7em; margin:0 0 1.6em; font:700 .75rem var(--sans); letter-spacing:.08em; text-transform:uppercase; }
+.dados time { font:inherit; }
+
+/* ficha do projeto, no estilo de etiqueta de museu */
+.etiqueta { margin:0 0 2.4em; padding:14px 18px 16px; border:1px solid var(--tinta); font:.85rem/1.5 var(--sans); }
+.etiqueta-t { margin:0 0 12px; padding-bottom:8px; border-bottom:1px solid var(--tinta); font:700 .72rem ui-monospace,'SFMono-Regular',Menlo,Consolas,monospace; letter-spacing:.14em; text-transform:uppercase; }
+.etiqueta dl { display:grid; grid-template-columns:max-content 1fr; gap:6px 24px; margin:0; }
+.etiqueta dt { padding-top:.15em; font:.7rem/1.5 ui-monospace,'SFMono-Regular',Menlo,Consolas,monospace; letter-spacing:.1em; text-transform:uppercase; opacity:.7; }
+.etiqueta dd { margin:0; }
+
+/* sumário lateral */
+.sumario { margin:0 0 40px; padding:16px 0; border-block:1px solid var(--tinta); font:.85rem/1.35 var(--sans); }
+.sumario-t { margin:0 0 10px; font:700 .72rem var(--sans); letter-spacing:.12em; text-transform:uppercase; }
+.sumario ol { margin:0; padding:0; list-style:none; }
+.sumario li.sub { padding-left:14px; }
+.sumario a { display:block; padding:5px 0 5px 12px; border-left:1px solid color-mix(in srgb, var(--tinta) 30%, transparent); text-decoration:none; transition:color .25s ease, border-color .25s ease; }
+.sumario a:hover { color:var(--bordo); }
+.sumario a.ativo { padding-left:10px; border-left:3px solid var(--bordo); color:var(--bordo); font-weight:700; }
+.corpo h2, .corpo h3 { scroll-margin-top:24px; }
+@media (min-width:1100px) {
+  .leitura { display:grid; grid-template-columns:minmax(0,1fr) minmax(0,68ch) minmax(0,1fr); column-gap:clamp(32px,4vw,64px); }
+  .leitura .texto { grid-column:2; margin:0; }
+  .sumario { grid-column:1; justify-self:end; align-self:start; position:sticky; top:40px; width:min(220px,100%); margin:0; padding:0; border:0; }
+}
+@media (prefers-reduced-motion:no-preference) { html { scroll-behavior:smooth; } }
