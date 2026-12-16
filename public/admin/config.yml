@@ -1,6 +1,6 @@
 backend:
   name: github
-  repo: vaolivreportal/vaolivreportal.github.io   # <-- TROQUE AQUI
+  repo: vaolivreportal/vaolivreportal.github.io
   branch: main
 locale: pt
 media_folder: public/uploads
@@ -19,6 +19,8 @@ collections:
       - { label: Data de publicação, name: data, widget: datetime, format: "YYYY-MM-DD", date_format: "DD/MM/YYYY", time_format: false }
       - { label: Categoria, name: categoria, widget: select, options: [Arquitetura, Urbanismo, Patrimônio, Design de Interiores, Meio Ambiente, Arte] }
       - { label: Imagem de capa, name: capa, widget: image, required: false }
+      - { label: "Texto alternativo da capa (descreva a imagem para quem não enxerga)", name: capaAlt, widget: string, required: false }
+      - { label: "Crédito da imagem (autor, fonte e licença)", name: credito, widget: string, required: false }
       - { label: Resumo, name: resumo, widget: text }
       - { label: Texto, name: body, widget: markdown }
 
