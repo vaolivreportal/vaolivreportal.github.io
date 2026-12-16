@@ -166,3 +166,12 @@ dialog.busca::backdrop { background:rgba(10,10,10,.55); backdrop-filter:blur(4px
 .busca-lista small { display:block; margin-bottom:4px; font:700 .72rem var(--titulo); letter-spacing:.06em; text-transform:uppercase; }
 .busca-lista p { margin:4px 0 0; font-size:.9rem; }
 .ferramentas button svg { display:block; }
+
+/* acessibilidade e créditos */
+.oculto { position:absolute; width:1px; height:1px; overflow:hidden; clip:rect(0 0 0 0); white-space:nowrap; }
+.pular { position:absolute; left:8px; top:-80px; z-index:30; padding:10px 16px; background:var(--tinta); color:var(--fundo); }
+.pular:focus { top:8px; }
+.texto figure { margin:32px 0; }
+.texto figure img { margin:0; }
+figcaption { margin-top:8px; font:.8rem var(--titulo); }
+footer a { text-underline-offset:3px; }
