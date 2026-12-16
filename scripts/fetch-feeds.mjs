@@ -51,3 +51,11 @@ const unicos = [...new Map(resultados.flat().map((i) => [i.link, i])).values()]
 if (!unicos.length && ativas.length) throw new Error('Nenhuma fonte respondeu; feed.json preservado.');
 await writeFile('src/data/feed.json', JSON.stringify(unicos, null, 2) + '\n');
 console.log(`${unicos.length} itens salvos.`);
+
+// arquivo histórico, usado pela busca (guarda até 2000 itens, sem imagens)
+const velho = JSON.parse(await readFile('src/data/arquivo.json', 'utf8').catch(() => '[]'));
+const leve = (i) => ({ titulo: i.titulo, link: i.link, fonte: i.fonte, categoria: i.categoria, data: i.data, resumo: (i.resumo || '').slice(0, 140) });
+const arquivo = [...new Map([...velho, ...unicos].map((i) => [i.link, leve(i)])).values()]
+  .sort((a, b) => b.data.localeCompare(a.data)).slice(0, 2000);
+await writeFile('src/data/arquivo.json', JSON.stringify(arquivo) + '\n');
+console.log(`${arquivo.length} itens no arquivo.`);
