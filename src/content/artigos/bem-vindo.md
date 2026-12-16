@@ -4,10 +4,13 @@ subtitulo: 'Uma nova publicação independente dedicada à arquitetura, ao urban
 data: 2026-12-15
 categoria: Arquitetura
 capa: /uploads/Design sem nome (8).png
-resumo: O portal Vão Livre estreia como um espaço independente de jornalismo cultural, crítica e curadoria voltado para arquitetura, urbanismo, design de interiores, artes visuais, patrimônio cultural e meio ambiente. Organizado em duas frentes complementares, o site reúne reportagens e ensaios assinados por sua equipe editorial ao lado de uma seleção comentada de publicações externas que direciona o leitor diretamente para a fonte original.
----
+capaAlt: ''
+credito: ''
+resumo: |-
+  O portal Vão Livre estreia como um espaço independente de jornalismo cultural, crítica e curadoria voltado para arquitetura, urbanismo, design de interiores, artes visuais, patrimônio cultural e meio ambiente. Organizado em duas frentes complementares, o site reúne reportagens e ensaios assinados por sua equipe editorial ao lado de uma seleção comentada de publicações externas que direciona o leitor diretamente para a fonte original.
 
-_Editorial | Arquitetura e Cultura_ · Tempo de leitura: 4 minutos
+  Editorial | Arquitetura e Cultura · Tempo de leitura: 4 minutos
+---
 
 Na arquitetura, um vão livre nunca é um espaço vazio. Ele é o resultado de um cálculo exigente, de uma escolha estrutural que decide retirar obstáculos do meio do caminho para permitir a passagem, o encontro e a permanência. Quando um edifício se sustenta sem pilares centrais, o que se ganha não é apenas técnica construtiva, mas generosidade urbana. É a partir dessa ideia que nasce o **Vão Livre**, um portal independente dedicado a pensar e narrar a arquitetura, o urbanismo, o design de interiores, as artes visuais, o patrimônio cultural e o meio ambiente.
 
