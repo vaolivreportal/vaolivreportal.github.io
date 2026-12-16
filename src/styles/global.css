@@ -139,3 +139,30 @@ html[lang="en"] [data-lang="pt"], html:not([lang="en"]) [data-lang="en"] { displ
 [data-tema="escuro"] .filtros { background:rgba(13,43,51,.92); }
 [data-tema="escuro"] .panorama { color:#F8F7F4; background:#123A44; }
 [data-tema="escuro"] .folha-texto { background:linear-gradient(90deg,rgba(0,0,0,.3),transparent 8%); }
+
+/* paleta nova: azul cobalto, vermelho vivo, verde esmeralda */
+:root { --azul:#2447B8; --bordo:#C7302A; --oliva:#2E7D52; }
+/* modo escuro: verde-garrafa, marfim, latão e terracota */
+:root[data-tema="escuro"] { color-scheme:dark; --fundo:#0F1C19; --tinta:#F1EBDD; --azul:#D4AE5E; --bordo:#DB6045; --oliva:#8FC4A0; }
+[data-tema="escuro"] .janela, [data-tema="escuro"] .panorama { background:#172A25; }
+[data-tema="escuro"] .filtros { background:rgba(15,28,25,.92); }
+[data-tema="escuro"] .folha-texto { background:linear-gradient(90deg,rgba(0,0,0,.35),transparent 8%); }
+
+/* troca suave entre claro e escuro */
+html.trocando, html.trocando *, html.trocando *::before, html.trocando *::after { transition:background-color .7s ease, color .7s ease, border-color .7s ease, outline-color .7s ease, fill .7s ease, stroke .7s ease, -webkit-text-stroke-color .7s ease !important; }
+@media (prefers-reduced-motion:reduce) { html.trocando, html.trocando * { transition:none !important; } }
+
+/* busca */
+dialog.busca { width:min(760px,94vw); max-height:86vh; margin:6vh auto 0; padding:0; border:2px solid var(--tinta); background:var(--fundo); color:var(--tinta); }
+dialog.busca::backdrop { background:rgba(10,10,10,.55); backdrop-filter:blur(4px); }
+.busca-campo { display:flex; border-bottom:2px solid var(--tinta); }
+.busca-campo input { flex:1; min-width:0; padding:18px 20px; border:0; background:none; color:inherit; font:600 1.4rem var(--titulo); outline:none; }
+.busca-campo button { padding:0 20px; font-size:1.1rem; }
+.busca-info { margin:0; padding:10px 20px; font:700 .75rem var(--titulo); letter-spacing:.08em; text-transform:uppercase; }
+.busca-lista { list-style:none; margin:0; padding:0 20px 20px; max-height:60vh; overflow:auto; }
+.busca-lista li { padding:14px 0; border-top:1px solid color-mix(in srgb, var(--tinta) 25%, transparent); }
+.busca-lista a { font:700 1.1rem/1.2 var(--titulo); text-decoration:none; }
+.busca-lista a:hover { color:var(--bordo); }
+.busca-lista small { display:block; margin-bottom:4px; font:700 .72rem var(--titulo); letter-spacing:.06em; text-transform:uppercase; }
+.busca-lista p { margin:4px 0 0; font-size:.9rem; }
+.ferramentas button svg { display:block; }
