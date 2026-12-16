@@ -1,0 +1,51 @@
+---
+import Base from '../layouts/Base.astro';
+const nome = '[Vão Livre Portal]';       // troque pelo seu nome ou nome do projeto
+const email = '[vaolivreportal@gmail.com]';    // troque pelo e-mail de contato
+---
+<Base titulo="Privacidade, cookies e termos">
+  <article class="texto sobre">
+    <div data-lang="pt">
+      <h1>Privacidade, cookies e termos de uso</h1>
+      <p class="meta">Atualizado em 15 de dezembro de 2026</p>
+      <h2>Quem somos</h2>
+      <p>O Vão Livre é um portal de curadoria mantido por {nome}. Para assuntos de privacidade, direitos autorais ou remoção de conteúdo, escreva para <a href={`mailto:${email}`}>{email}</a>.</p>
+      <h2>Dados pessoais</h2>
+      <p>Este site não tem cadastro, comentários nem formulários, e não usa cookies de publicidade nem ferramentas de análise de audiência. Não coletamos nem guardamos dados pessoais dos visitantes.</p>
+      <h2>O que acontece quando você acessa</h2>
+      <p>Para exibir o site, seu navegador se conecta a serviços de terceiros, que podem registrar seu endereço IP e dados técnicos do aparelho: o GitHub Pages (hospedagem), o Google Fonts (fontes das letras) e os sites dos veículos de notícia, de onde vêm as imagens de capa dos cards. Cada um tem a sua própria política de privacidade.</p>
+      <h2>Cookies e armazenamento</h2>
+      <p>Este site não define cookies. Guardamos apenas no seu navegador a escolha de tema (claro ou escuro) e de idioma, para lembrá-la na próxima visita. Essa informação não é enviada a ninguém e pode ser apagada nos dados do site, nas configurações do navegador. Por isso não exibimos aviso de cookies. Se isso mudar, esta página será atualizada e pediremos o seu consentimento.</p>
+      <h2>Busca</h2>
+      <p>A busca funciona no seu navegador: o que você digita não é enviado nem guardado por nós.</p>
+      <h2>Seus direitos</h2>
+      <p>Pela Lei Geral de Proteção de Dados (Lei 13.709/2018), você pode pedir confirmação de tratamento, acesso, correção ou eliminação de dados. Escreva para <a href={`mailto:${email}`}>{email}</a>. Você também pode recorrer à Autoridade Nacional de Proteção de Dados (gov.br/anpd).</p>
+      <h2>Conteúdo, créditos e direitos autorais</h2>
+      <p>Matérias, títulos, resumos e imagens exibidos em “Curadoria de …” pertencem aos respectivos veículos e autores. O Vão Livre mostra apenas título, um breve resumo e a imagem de capa oferecidos nos feeds públicos de cada veículo, e sempre leva ao texto original. Se você é titular de algum conteúdo e quer que ele seja removido ou corrigido, escreva para <a href={`mailto:${email}`}>{email}</a>.</p>
+      <h2>Termos de uso</h2>
+      <p>O conteúdo é oferecido para leitura pessoal e informativa. Os links levam a sites de terceiros, sobre os quais não temos controle nem responsabilidade pelo conteúdo ou pelas políticas. Textos e imagens produzidos pelo Vão Livre têm direitos reservados, e para reutilizá-los é preciso entrar em contato. Estes termos podem mudar, e a data de atualização fica no topo desta página.</p>
+      <p><a href="/">Voltar à página inicial</a></p>
+    </div>
+    <div data-lang="en">
+      <h1>Privacy, cookies and terms of use</h1>
+      <p class="meta">Updated on December 15, 2026</p>
+      <h2>Who we are</h2>
+      <p>Vão Livre is a curated portal run by {nome}. For privacy, copyright or content removal matters, write to <a href={`mailto:${email}`}>{email}</a>.</p>
+      <h2>Personal data</h2>
+      <p>This site has no sign-up, comments or forms, and uses no advertising cookies or audience analytics. We do not collect or store visitors’ personal data.</p>
+      <h2>What happens when you visit</h2>
+      <p>To display the site, your browser connects to third-party services that may log your IP address and device data: GitHub Pages (hosting), Google Fonts (typefaces) and the news outlets’ own sites, which supply the cover images shown on the cards. Each has its own privacy policy.</p>
+      <h2>Cookies and storage</h2>
+      <p>This site does not set cookies. We only keep, in your browser, your theme (light or dark) and language choice, to remember it next time. This is not sent to anyone and can be cleared in your browser’s site data. For this reason we show no cookie banner. If this changes, this page will be updated and we will ask for your consent.</p>
+      <h2>Search</h2>
+      <p>Search runs in your browser: what you type is not sent to or stored by us.</p>
+      <h2>Your rights</h2>
+      <p>Under Brazil’s General Data Protection Law (Law 13,709/2018), you may request confirmation of processing, access, correction or deletion of data. Write to <a href={`mailto:${email}`}>{email}</a>. You may also contact Brazil’s data protection authority (gov.br/anpd).</p>
+      <h2>Content, credits and copyright</h2>
+      <p>Stories, titles, summaries and images shown under “Curated by …” belong to their respective outlets and authors. Vão Livre only shows the title, a short summary and the cover image offered in each outlet’s public feed, and always links to the original text. If you own any content and want it removed or corrected, write to <a href={`mailto:${email}`}>{email}</a>.</p>
+      <h2>Terms of use</h2>
+      <p>Content is offered for personal, informational reading. Links lead to third-party sites, over which we have no control and for whose content or policies we are not responsible. Texts and images produced by Vão Livre are all rights reserved; to reuse them, please get in touch. These terms may change, and the update date appears at the top of this page.</p>
+      <p><a href="/">Back to the home page</a></p>
+    </div>
+  </article>
+</Base>
