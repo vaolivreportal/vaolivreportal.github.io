@@ -12,6 +12,7 @@ const artigos = defineCollection({
     capa: z.string().optional(),
     capaAlt: z.string().optional(),
     credito: z.string().optional(),
+    ficha: z.array(z.object({ rotulo: z.string(), valor: z.string() })).optional(),
     resumo: z.string(),
   }),
 });
