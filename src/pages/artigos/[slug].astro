@@ -6,21 +6,66 @@ export async function getStaticPaths() {
 }
 const { artigo } = Astro.props;
 const a = artigo.data;
-const { Content } = await render(artigo);
+const { Content, headings } = await render(artigo);
+const topicos = headings.filter((h) => h.depth === 2 || h.depth === 3);
+const minutos = Math.max(1, Math.round((artigo.body ?? '').split(/\s+/).filter(Boolean).length / 200));
 ---
 <Base titulo={a.titulo} descricao={a.resumo}>
-  <article class="texto">
-    <p class="meta">Curadoria de Vão Livre <span class="tag" data-t={a.categoria}>{a.categoria}</span></p>
-    <h1>{a.titulo}</h1>
-    {a.subtitulo && <p class="sub">{a.subtitulo}</p>}
-    <time>{a.data.toLocaleDateString('pt-BR', { timeZone: 'UTC', dateStyle: 'long' })}</time>
-    {a.capa && (
-      <figure>
-        <img src={a.capa} alt={a.capaAlt ?? ''} />
-        {a.credito && <figcaption>{a.credito}</figcaption>}
-      </figure>
+  <div class="leitura">
+    {topicos.length >= 2 && (
+      <nav class="sumario" aria-label="Neste artigo">
+        <p class="sumario-t"><span data-lang="pt">Neste artigo</span><span data-lang="en">In this article</span></p>
+        <ol>
+          {topicos.map((h) => <li class={h.depth === 3 ? 'sub' : ''}><a href={`#${h.slug}`}>{h.text}</a></li>)}
+        </ol>
+      </nav>
     )}
-    <div class="corpo"><Content /></div>
-    <p><a href="/">Voltar à página inicial</a></p>
-  </article>
+    <article class="texto">
+      <p class="meta">Curadoria de Vão Livre <span class="tag" data-t={a.categoria}>{a.categoria}</span></p>
+      <h1>{a.titulo}</h1>
+      {a.subtitulo && <p class="sub">{a.subtitulo}</p>}
+      <p class="dados">
+        <time>{a.data.toLocaleDateString('pt-BR', { timeZone: 'UTC', dateStyle: 'long' })}</time>
+        <span aria-hidden="true">·</span>
+        <span data-lang="pt">{minutos} min de leitura</span><span data-lang="en">{minutos} min read</span>
+      </p>
+      {a.capa && (
+        <figure>
+          <img src={a.capa} alt={a.capaAlt ?? ''} />
+          {a.credito && <figcaption>{a.credito}</figcaption>}
+        </figure>
+      )}
+      {a.ficha && a.ficha.length > 0 && (
+        <aside class="etiqueta" aria-label="Ficha do projeto">
+          <p class="etiqueta-t"><span data-lang="pt">Ficha do projeto</span><span data-lang="en">Project details</span></p>
+          <dl>
+            {a.ficha.map((f) => (
+              <Fragment><dt>{f.rotulo}</dt><dd>{f.valor}</dd></Fragment>
+            ))}
+          </dl>
+        </aside>
+      )}
+      <div class="corpo"><Content /></div>
+      <p><a href="/">Voltar à página inicial</a></p>
+    </article>
+    <script is:inline>
+      (function () {
+        var links = Array.prototype.slice.call(document.querySelectorAll('.sumario a'));
+        if (!links.length) return;
+        var alvos = links.map(function (a) { return document.getElementById(decodeURIComponent(a.hash.slice(1))); });
+        var atual = -1, espera = false;
+        function marcar() {
+          espera = false;
+          var linha = innerHeight * 0.28, idx = -1;
+          alvos.forEach(function (h, i) { if (h && h.getBoundingClientRect().top <= linha) idx = i; });
+          if (idx === atual) return;
+          if (atual > -1) { links[atual].classList.remove('ativo'); links[atual].removeAttribute('aria-current'); }
+          if (idx > -1) { links[idx].classList.add('ativo'); links[idx].setAttribute('aria-current', 'true'); }
+          atual = idx;
+        }
+        addEventListener('scroll', function () { if (!espera) { espera = true; requestAnimationFrame(marcar); } }, { passive: true });
+        marcar();
+      })();
+    </script>
+  </div>
 </Base>
