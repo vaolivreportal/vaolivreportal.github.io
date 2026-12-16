@@ -7,23 +7,55 @@ const palavras = 'Arquitetura / Urbanismo / Patrimônio / Arte / Design / Meio a
 const fundos = Object.values(import.meta.glob('../assets/fundos/*.{jpg,jpeg,png,webp}', { eager: true, query: '?url', import: 'default' })) as string[];
 ---
 <Base>
-  <section class="janela" aria-label="Últimas publicações">
-    <div class="janela-topo"><span id="edicao">Últimas publicações</span><span>Deslize para o lado →</span></div>
-    <div class="jornal" id="jornal" tabindex="0"></div>
-    <div class="janela-base">
-      <button type="button" id="ant" aria-label="Folha anterior">←</button>
-      <span id="pagina">1 / 1</span>
-      <button type="button" id="prox" aria-label="Próxima folha">→</button>
+  <section class="hero" id="hero" aria-label="Destaque" data-fotos={JSON.stringify(fundos)}>
+    <div class="fundo" aria-hidden="true"></div>
+    <div class="fundo" aria-hidden="true"></div>
+    <p class="hero-palavra" aria-hidden="true">Vão Livre</p>
+    <p class="hero-sobre">
+      <span data-lang="pt">Curadoria diária de arquitetura, urbanismo, patrimônio, arte e meio ambiente, sempre com link para a fonte.</span>
+      <span data-lang="en">Daily curation on architecture, urbanism, heritage, art and the environment, always linking to the source.</span>
+    </p>
+    <h2 class="hero-chamada"><span data-lang="pt">Olhar a cidade com calma</span><span data-lang="en">Looking at the city, slowly</span></h2>
+    <div class="hero-linha">
+      <a class="hero-botao" href="#jornal"><span class="hb-seta" aria-hidden="true">→</span><span data-lang="pt">Comece a ler</span><span data-lang="en">Start reading</span></a>
+      <div class="hero-ctrl" id="h-ctrl" hidden>
+        <button type="button" id="h-ant" aria-label="Foto anterior">←</button>
+        <span class="tracos" id="tracos" aria-hidden="true"></span>
+        <button type="button" id="h-prox" aria-label="Próxima foto">→</button>
+      </div>
     </div>
+    <button type="button" class="hero-mini" id="h-mini" aria-label="Próxima foto" hidden></button>
+    <a class="hero-rolar" href="#jornal" aria-label="Rolar para baixo"><span class="mouse"></span><span data-lang="pt">Role</span><span data-lang="en">Scroll</span></a>
+  </section>
+
+  <div class="busca-barra" role="search">
+    <button type="button" class="bb-campo" id="bb-busca">
+      <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" aria-hidden="true"><circle cx="10.5" cy="10.5" r="6.5" /><path d="M15.5 15.5 21 21" /></svg>
+      <span data-lang="pt">Buscar por tema, palavra ou fonte</span><span data-lang="en">Search by topic, word or source</span>
+    </button>
+    <label class="bb-campo">
+      <span class="oculto"><span data-lang="pt">Editorial</span><span data-lang="en">Section</span></span>
+      <select id="bb-cat">{filtros.map((f) => <option value={f}>{f}</option>)}</select>
+    </label>
+    <button type="button" class="bb-ir" id="bb-ir" aria-label="Buscar">
+      <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" aria-hidden="true"><circle cx="10.5" cy="10.5" r="6.5" /><path d="M15.5 15.5 21 21" /></svg>
+    </button>
+  </div>
+
+  <section class="janela" aria-label="Últimas publicações">
+    <div class="janela-topo">
+      <h2 class="sec-titulo">Últimas publicações</h2>
+      <span id="edicao"></span>
+    </div>
+    <div class="janela-base">
+      <button type="button" id="ant" aria-label="Anterior">←</button>
+      <span id="pagina"></span>
+      <button type="button" id="prox" aria-label="Próximo">→</button>
+    </div>
+    <div class="jornal" id="jornal" tabindex="0"></div>
   </section>
 
   <div class="faixa" aria-hidden="true"><div>{[0, 1].map(() => <span>{palavras}</span>)}</div></div>
-
-  <section class="panorama" id="panorama" data-fotos={JSON.stringify(fundos)}>
-    <div class="fundo" aria-hidden="true"></div>
-    <div class="fundo" aria-hidden="true"></div>
-    <p>Olhar a cidade, a arte e a memória com calma.</p>
-  </section>
 
   <nav class="filtros" aria-label="Filtrar por categoria">
     {filtros.map((f, i) => <button type="button" data-filtro={f} aria-pressed={i === 0 ? 'true' : 'false'}>{f}</button>)}
@@ -48,6 +80,7 @@ const fundos = Object.values(import.meta.glob('../assets/fundos/*.{jpg,jpeg,png,
   type Item = { titulo: string; link: string; fonte: string; resumo: string; imagem: string | null; data: string; categoria: string };
   const grade = document.getElementById('grade')!;
   const jornal = document.getElementById('jornal')!;
+  const sel = document.getElementById('bb-cat') as HTMLSelectElement;
   let atual = 'Todos';
 
   const el = (tag: string, texto = '', classe = '') => {
@@ -64,11 +97,6 @@ const fundos = Object.values(import.meta.glob('../assets/fundos/*.{jpg,jpeg,png,
       if (ok) n++;
     });
     document.getElementById('vazio')!.hidden = n > 0;
-  }
-  function atualizarPagina() {
-    const n = jornal.children.length;
-    const i = Math.round(jornal.scrollLeft / (jornal.clientWidth || 1)) + 1;
-    document.getElementById('pagina')!.textContent = `${Math.min(i, n)} / ${n}`;
   }
   function folhear() {
     const usados: Record<string, number> = {};
@@ -92,7 +120,6 @@ const fundos = Object.values(import.meta.glob('../assets/fundos/*.{jpg,jpeg,png,
       folha.append(img, texto);
       jornal.append(folha);
     }
-    atualizarPagina();
   }
   function desenhar(itens: Item[]) {
     grade.querySelectorAll('.externo').forEach((c) => c.remove());
@@ -127,35 +154,58 @@ const fundos = Object.values(import.meta.glob('../assets/fundos/*.{jpg,jpeg,png,
   document.querySelectorAll<HTMLButtonElement>('[data-filtro]').forEach((b) =>
     b.addEventListener('click', () => {
       atual = b.dataset.filtro!;
+      sel.value = atual;
       document.querySelectorAll('[data-filtro]').forEach((o) => o.setAttribute('aria-pressed', String(o === b)));
       filtrar();
     }));
-  document.getElementById('ant')!.onclick = () => jornal.scrollBy({ left: -jornal.clientWidth, behavior: 'smooth' });
-  document.getElementById('prox')!.onclick = () => jornal.scrollBy({ left: jornal.clientWidth, behavior: 'smooth' });
-  jornal.addEventListener('scroll', atualizarPagina, { passive: true });
+  sel.onchange = () => {
+    document.querySelector<HTMLButtonElement>(`[data-filtro="${sel.value}"]`)?.click();
+    grade.scrollIntoView({ behavior: 'smooth' });
+  };
+  document.getElementById('bb-busca')!.onclick = () => document.getElementById('lupa')!.click();
+  document.getElementById('bb-ir')!.onclick = () => document.getElementById('lupa')!.click();
+  document.getElementById('ant')!.onclick = () => jornal.scrollBy({ left: -jornal.clientWidth * 0.8, behavior: 'smooth' });
+  document.getElementById('prox')!.onclick = () => jornal.scrollBy({ left: jornal.clientWidth * 0.8, behavior: 'smooth' });
   document.getElementById('edicao')!.textContent = 'Edição de ' + new Date().toLocaleDateString('pt-BR', { dateStyle: 'long' });
 
-  // fundo que muda: começa numa foto sorteada e troca a cada 7 segundos
-  const painel = document.getElementById('panorama')!;
-  const fotos: string[] = JSON.parse(painel.dataset.fotos || '[]');
-  if (fotos.length) {
-    const camadas = Array.from(painel.querySelectorAll<HTMLElement>('.fundo'));
-    let i = Math.floor(Math.random() * fotos.length);
-    let c = 0;
-    const trocar = () => {
-      const url = fotos[i];
-      const img = new Image();
-      img.onload = () => {
-        camadas[c].style.backgroundImage = `url("${url}")`;
-        camadas[c].classList.add('on');
-        camadas[1 - c].classList.remove('on');
-        c = 1 - c;
-      };
-      img.src = url;
-      i = (i + 1) % fotos.length;
+  // capa: fotos que passam, miniatura da próxima e controles
+  const hero = document.getElementById('hero')!;
+  const fotos: string[] = JSON.parse(hero.dataset.fotos || '[]');
+  const camadas = Array.from(hero.querySelectorAll<HTMLElement>('.fundo'));
+  const mini = document.getElementById('h-mini') as HTMLElement;
+  const tracos = document.getElementById('tracos')!;
+  let n = Math.floor(Math.random() * Math.max(fotos.length, 1));
+  let camada = 0;
+  let timer: number | undefined;
+  function mostrar(i: number) {
+    n = (i + fotos.length) % fotos.length;
+    const img = new Image();
+    img.onload = () => {
+      camadas[camada].style.backgroundImage = `url("${fotos[n]}")`;
+      camadas[camada].classList.add('on');
+      camadas[1 - camada].classList.remove('on');
+      camada = 1 - camada;
     };
-    trocar();
-    if (fotos.length > 1 && !matchMedia('(prefers-reduced-motion: reduce)').matches) setInterval(trocar, 7000);
+    img.src = fotos[n];
+    mini.style.backgroundImage = `url("${fotos[(n + 1) % fotos.length]}")`;
+    tracos.querySelectorAll('span').forEach((s, k) => s.classList.toggle('on', k === n));
+  }
+  function iniciar() {
+    if (matchMedia('(prefers-reduced-motion: reduce)').matches) return;
+    clearInterval(timer);
+    timer = window.setInterval(() => mostrar(n + 1), 8000);
+  }
+  if (fotos.length) {
+    if (fotos.length > 1) {
+      fotos.forEach(() => tracos.append(document.createElement('span')));
+      document.getElementById('h-ctrl')!.hidden = false;
+      mini.hidden = false;
+      document.getElementById('h-ant')!.onclick = () => { mostrar(n - 1); iniciar(); };
+      document.getElementById('h-prox')!.onclick = () => { mostrar(n + 1); iniciar(); };
+      mini.onclick = () => { mostrar(n + 1); iniciar(); };
+      iniciar();
+    }
+    mostrar(n);
   }
 
   desenhar(local as Item[]);
