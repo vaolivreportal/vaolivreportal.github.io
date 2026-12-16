@@ -14,7 +14,12 @@ const { Content } = await render(artigo);
     <h1>{a.titulo}</h1>
     {a.subtitulo && <p class="sub">{a.subtitulo}</p>}
     <time>{a.data.toLocaleDateString('pt-BR', { timeZone: 'UTC', dateStyle: 'long' })}</time>
-    {a.capa && <img src={a.capa} alt="" />}
+    {a.capa && (
+      <figure>
+        <img src={a.capa} alt={a.capaAlt ?? ''} />
+        {a.credito && <figcaption>{a.credito}</figcaption>}
+      </figure>
+    )}
     <Content />
     <p><a href="/">Voltar à página inicial</a></p>
   </article>
