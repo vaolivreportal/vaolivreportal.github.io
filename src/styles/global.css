@@ -399,14 +399,4 @@ body:has(.hero) .topo { display:none; }
 .folha h2 { font-size:1.3rem; line-height:1.1; }
 .folha-texto p:not(.meta) { max-width:none; font-size:.9rem; display:-webkit-box; -webkit-line-clamp:3; -webkit-box-orient:vertical; overflow:hidden; }
 
-/* cantos arredondados nas fotos da grade */
-.foto, .card:not(:has(img)) { border-radius:18px; }
-
-@media (max-width:767px) {
-  .hero { min-height:84svh; border-radius:22px; }
-  .hero .hero-mini, .hero .hero-rolar { display:none; }
-  .hero-sobre { align-self:flex-start; }
-  .busca-barra { flex-wrap:wrap; padding:14px; border-radius:28px; }
-  .bb-campo { flex:1 1 100%; }
-  .busca-barra .bb-ir { margin-left:auto; }
 }
