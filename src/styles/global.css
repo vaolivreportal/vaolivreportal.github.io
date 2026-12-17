@@ -400,3 +400,19 @@ body:has(.hero) .topo { display:none; }
 .folha-texto p:not(.meta) { max-width:none; font-size:.9rem; display:-webkit-box; -webkit-line-clamp:3; -webkit-box-orient:vertical; overflow:hidden; }
 
 }
+
+/* ===== unificação de fontes e título ===== */
+:root { --serif:'Instrument Serif',Georgia,serif; }
+
+/* capa: título mais abaixo, com o til do Ã inteiro */
+.hero .hero-palavra { top:clamp(36px,6.5vw,88px); }
+
+/* páginas internas: mesmo título da capa (serifa, maiúsculas, centralizado) */
+.topo { text-align:center; }
+.marca { font-size:clamp(3.4rem,16vw,14rem); font-weight:400; line-height:.85; letter-spacing:-.04em; text-transform:uppercase; }
+.topo p { margin:18px auto 0; }
+
+/* só duas famílias: Instrument Serif nos títulos, Archivo no texto e nos dados */
+.card h2 { font-weight:400; }
+.texto .sub { font-family:var(--serif); font-style:normal; font-size:clamp(1.2rem,2.6vw,1.6rem); line-height:1.3; }
+.faixa span { font-style:normal; }
