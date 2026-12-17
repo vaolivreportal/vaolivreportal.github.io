@@ -1,11 +1,12 @@
 ---
 titulo: 'Para atravessar o espaço entre as coisas: nasce o Vão Livre'
 subtitulo: 'Uma nova publicação independente dedicada à arquitetura, ao urbanismo, às artes visuais e ao patrimônio cultural propõe dois ritmos de leitura: textos autorais assinados pela redação e uma curadoria que conduz o leitor diretamente às fontes originais.'
-data: 2026-12-15
+data: 2026-01-15
 categoria: Arquitetura
 capa: /uploads/Design sem nome (8).png
 capaAlt: ''
 credito: ''
+ficha: []
 resumo: |-
   O portal Vão Livre estreia como um espaço independente de jornalismo cultural, crítica e curadoria voltado para arquitetura, urbanismo, design de interiores, artes visuais, patrimônio cultural e meio ambiente. Organizado em duas frentes complementares, o site reúne reportagens e ensaios assinados por sua equipe editorial ao lado de uma seleção comentada de publicações externas que direciona o leitor diretamente para a fonte original.
 
