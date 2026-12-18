@@ -427,3 +427,6 @@ body:has(.hero) .topo { display:none; }
 .card h2 { font-weight:400; }
 .texto .sub { font-family:var(--serif); font-style:normal; font-size:clamp(1.2rem,2.6vw,1.6rem); line-height:1.3; }
 .faixa span { font-style:normal; }
+
+/* capa mais limpa: sem o mouse "Role" e sem o texto ao lado do título */
+.hero-rolar, .hero-sobre { display:none; }
